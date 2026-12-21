@@ -146,7 +146,7 @@ export class Kit {
   /* A wall with openings. rows: [{ y, h, w, arch, deep, frame, trim, sill, hood, lit, skip(i, n) }] from bottom to top.
      o: { mat, col, bay, min, glass, bar, pier: [width, depth, y0, y1], pierCol } */
   wall(w, y0, y1, rows, o) {
-    const n = w.L < (o.min ?? o.bay * .7) ? 0 : Math.max(1, Math.round((w.L - (o.pad || 0) * 2) / o.bay)); if (!n) { this.panel(o.mat, o.col, w, 0, w.L, y0, y1); return; }
+    const n = w.L < (o.min ?? o.bay * .7) ? 0 : Math.max(1, Math.round((w.L - (o.pad || 0) * 2) / o.bay)); if (!n || !rows.length) { this.panel(o.mat, o.col, w, 0, w.L, y0, y1); return; }
     const pad = o.pad || 0, B = (w.L - pad * 2) / n, D = [w.d[0], 0, w.d[1]], M = D.map(q => -q), p = w.p; if (pad) { this.panel(o.mat, o.col, w, 0, pad, y0, y1); this.panel(o.mat, o.col, w, w.L - pad, w.L, y0, y1); }
     for (let i = 0; i < n; i++) {
       const s = pad + i * B, c = s + B / 2; let y = y0; const wide = Math.max(...rows.map(r => Math.min(r.w, B * .86))), l = c - wide / 2, r = c + wide / 2;

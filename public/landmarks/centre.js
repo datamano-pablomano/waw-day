@@ -69,7 +69,7 @@ export function palace(world, find) {
   k.box('stone', '#8b8168', -1, -1, -43.2, 42, 19, .6); for (const s of [-22, 19.8]) k.box('stone', st, s + (s < 0 ? 1.2 : -1.2), -2, -47.6, 2.4, 20, 9);
   k.box('stone', st, -1.1, 13.2, -47.6, 42, 5, 9); k.box('stone', lt, -1.1, 12.9, -47.6, 43, .7, 9.6); k.box('stone', lt, -1.1, 16, -47.6, 43.6, .7, 10.4); k.box('stone', '#a39a86', -1.1, -1.5, -47.6, 42, 2, 9);
   for (let i = 0; i < 8; i++) { const u = -17.3 + i * 4.62; k.column('stone', lt, u, -50.4, .5, 12.5, .78, 18); }
-  for (let i = 0; i < 7; i++) { const u = -15 + i * 4.62; k.box('lit', '#6b5232', u, .5, -43.6, 2.3, 4.2, .2); k.box('glass', '#26343a', u, 5.6, -43.6, 2.3, 5.4, .2); k.box('bronze', '#4d4130', u, 4.7, -43.6, 2.7, .7, .3); }
+  for (let i = 0; i < 7; i++) { const u = -15 + i * 4.62; k.box('glass', '#4a3a28', u, .5, -43.6, 2.3, 4.2, .2); k.box('glass', '#26343a', u, 5.6, -43.6, 2.3, 5.4, .2); k.box('bronze', '#4d4130', u, 4.7, -43.6, 2.7, .7, .3); }
   for (let i = 0; i < 9; i++) k.box('stone', '#a7a08f', -1.1, -1.6 - i * .02, -52.6 - i * .36, 44, 2.1 - i * .22, .4);
   const pk = picture(2048, 128, (g, w, h) => { g.fillStyle = '#6d6146'; g.font = '600 100px Barlow, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('PAŁAC   KULTURY   I   NAUKI', w / 2, h / 2 + 6, w - 60); }); k.sign(pk, -1.1, 14.8, -52.16, 34, 2.1, [0, -1]);
   // ---- blocks that rise out of the lower palace
