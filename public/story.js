@@ -1,16 +1,38 @@
-// Chapter 1 as data. Every text is [English, Polish].
+// The story as data. Every text is [English, Polish].
 export const T = {
   story: ['Story', 'Fabuła'], cont: ['Continue', 'Kontynuuj'], options: ['Options', 'Opcje'], controls: ['Controls', 'Sterowanie'], credits: ['Credits', 'Twórcy'], back: ['Back', 'Wróć'], resume: ['Resume', 'Wróć do gry'], menu: ['Main menu', 'Menu główne'], paused: ['Paused', 'Pauza'],
-  storyD: ['Your grandparents, one from Radom and one from Opoczno, have handed you their closed milk bar in Powiśle. Chapter 1 takes you there from Warszawa Centralna.', 'Dziadek z Radomia i babcia z Opoczna oddają ci swój zamknięty bar mleczny na Powiślu. Rozdział 1 prowadzi tam z Warszawy Centralnej.'],
   contD: ['Go on from your last objective.', 'Wróć do ostatniego zadania.'],
   skip: ['Skip', 'Pomiń'], loading: ['Building Warsaw', 'Budujemy Warszawę'], lang: ['Language', 'Język'], quality: ['Graphics', 'Grafika'], low: ['Low', 'Niska'], mid: ['Medium', 'Średnia'], high: ['High', 'Wysoka'], sens: ['Mouse speed', 'Szybkość myszy'],
-  close: ['Close', 'Zamknij'], walk: ['Walk', 'Idź'], run: ['Run', 'Biegnij'], look: ['Look around', 'Rozejrzyj się'], use: ['Talk, read, use', 'Rozmawiaj, czytaj, użyj'], ride: ['Get on or off the scooter', 'Wsiądź na hulajnogę lub zsiądź'], jump: ['Jump', 'Skok'], pause: ['Pause', 'Pauza'],
-  hWalk: ['Walk with W A S D. The mouse looks around.', 'Chodzisz klawiszami W A S D. Myszą się rozglądasz.'], hRun: ['Hold Shift to run.', 'Przytrzymaj Shift, żeby biec.'], hScoot: ['Press F for your scooter. Press it again to get off.', 'Naciśnij F, żeby wsiąść na hulajnogę. Naciśnij jeszcze raz, żeby zsiąść.'],
-  chapter: ['Chapter 1', 'Rozdział 1'], chapterT: ['The keys to the bar', 'Klucze do baru'], done: ['Chapter 1 complete', 'Koniec rozdziału 1'],
-  doneD: ['The lights are on, but the recipe book is gone, both the Radom half and the Opoczno half. Chapter 2 will lead to the Old Town. Until then, the city is yours to explore.', 'Światło już się pali, ale zniknął zeszyt z przepisami, i radomska połowa, i opoczyńska. Rozdział 2 zaprowadzi cię na Stare Miasto. Do tego czasu możesz zwiedzać miasto.'],
+  close: ['Close', 'Zamknij'], walk: ['Walk', 'Idź'], run: ['Run', 'Biegnij'], look: ['Look around', 'Rozejrzyj się'], use: ['Talk, read, use', 'Rozmawiaj, czytaj, użyj'], ride: ['Ride a scooter you stand next to, or leave it', 'Wsiądź na hulajnogę obok ciebie albo ją zostaw'], jump: ['Jump', 'Skok'], pause: ['Pause', 'Pauza'],
+  hWalk: ['Walk with W A S D. The mouse looks around.', 'Chodzisz klawiszami W A S D. Myszą się rozglądasz.'], hRun: ['Hold Shift to run.', 'Przytrzymaj Shift, żeby biec.'], hScoot: ['Blue scooters stand all over the city and on your map. Walk up to one and press F. Press F again to leave it where you are.', 'Niebieskie hulajnogi stoją w całym mieście i widać je na mapie. Podejdź do jednej i naciśnij F. Naciśnij F jeszcze raz, żeby ją zostawić.'],
+  hOff: ['You cannot catch a page from a scooter. Press F to get off.', 'Z hulajnogi nie złapiesz kartki. Naciśnij F, żeby zsiąść.'], hChase: ['The page flies off when you come close. Hold Shift and run after it.', 'Kartka odlatuje, gdy podejdziesz. Przytrzymaj Shift i biegnij za nią.'],
+  phone: ['Phone', 'Telefon'], metro: ['Metro', 'Metro'], goDown: ['Take the metro', 'Zejdź do metra'], whereTo: ['Where to?', 'Dokąd?'], here: ['You are here', 'Tu jesteś'], nextSt: ['Next station', 'Następna stacja'], change: ['Change here for', 'Przesiadka na linię'], skipRide: ['Skip the ride', 'Pomiń przejazd'],
+  order: ['Order', 'Zamów'], goal: ['Your objective', 'Twój cel'], from: ['Pickup nearby', 'Odbiór w pobliżu'], coming: ['is on the way', 'już jedzie'], comingD: ['Wait by the road. The car is the green dot on your map.', 'Poczekaj przy ulicy. Samochód to zielona kropka na mapie.'], waiting: ['Your car is here', 'Samochód już czeka'], cancel: ['Cancel the ride', 'Anuluj przejazd'], getIn: ['Get in', 'Wsiądź'], noCar: ['No cars nearby. Try another place.', 'Brak samochodów w pobliżu. Spróbuj innego miejsca.'], min: ['min', 'min'], pay: ['Grandpa’s card', 'Karta dziadka'], hPhone: ['Press T for your phone and order a car, or look for a red M and take the metro.', 'Naciśnij T, żeby wyjąć telefon i zamówić samochód, albo znajdź czerwone M i jedź metrem.'],
+  takeS: ['Ride the scooter', 'Wsiądź na hulajnogę'], sound: ['Sound', 'Dźwięk'], onn: ['On', 'Włączony'], off: ['Off', 'Wyłączony'],
+  whose: ['Whose page is this?', 'Czyja to kartka?'], radom: ['Grandpa, Radom', 'Dziadek, Radom'], opoczno: ['Grandma, Opoczno', 'Babcia, Opoczno'], wrongP: ['Mr Kazimierz coughs politely. Look at it again.', 'Pan Kazimierz grzecznie chrząka. Przyjrzyj się jeszcze raz.'],
+  first: ['The book is whole again. Whose soup goes on the first page?', 'Zeszyt jest znów cały. Czyja zupa będzie na pierwszej stronie?'], pagesN: ['pages caught', 'złapanych kartek'],
+  ch1: ['Chapter 1: The keys to the bar', 'Rozdział 1: Klucze do baru'], ch2: ['Chapter 2: The recipe book', 'Rozdział 2: Zeszyt z przepisami'],
+  ch1D: ['Your grandparents, one from Radom and one from Opoczno, have handed you their closed milk bar in Powiśle. Get there from Warszawa Centralna.', 'Dziadek z Radomia i babcia z Opoczna oddają ci swój zamknięty bar mleczny na Powiślu. Dojedź tam z Warszawy Centralnej.'],
+  ch2D: ['The recipe book is somewhere in the Old Town, and it is not in one piece.', 'Zeszyt z przepisami jest gdzieś na Starym Mieście, i to nie w jednym kawałku.'],
+  end1: ['Chapter 1 complete', 'Koniec rozdziału 1'], end1D: ['The lights are on, but the recipe book is gone, both the Radom half and the Opoczno half. Mrs Halina says to ask Mr Kazimierz, who plays the barrel organ on Castle Square.', 'Światło już się pali, ale zniknął zeszyt z przepisami, i radomska połowa, i opoczyńska. Pani Halina radzi zapytać pana Kazimierza, który gra na katarynce na placu Zamkowym.'], end1B: ['Start Chapter 2', 'Zacznij rozdział 2'],
+  end2: ['Chapter 2 complete', 'Koniec rozdziału 2'], end2D: ['The book has two halves again, but both soups end with the same words: “serve in the striped bowls”. Nobody has seen those bowls since the river flooded the cellar. Chapter 3 will lead to the Vistula. Until then, the city is yours to explore.', 'Zeszyt znów ma dwie połowy, ale oba przepisy na zupę kończą się tak samo: „podawać w miskach w paski”. Nikt nie widział tych misek, odkąd Wisła zalała piwnicę. Rozdział 3 zaprowadzi cię nad rzekę. Do tego czasu możesz zwiedzać miasto.'],
   roam: ['Explore the city', 'Zwiedzaj miasto'], tripped: ['The fuse blows. Read the note and start again.', 'Wybiło korki. Przeczytaj kartkę i zacznij od nowa.'], pc: ['This version needs a keyboard and a mouse.', 'Ta wersja wymaga klawiatury i myszy.'], error: ['The city could not be loaded. Reload the page to try again.', 'Nie udało się wczytać miasta. Odśwież stronę, aby spróbować ponownie.'],
 };
-export const PLACES = { start: [-705, 905], halina: [392, 520], bar: [654, -45] };
+export const RIDE = 'Bober'; // the name of the ride app, on the phone and on the car
+export const LINES = [
+  { id: 'M1', col: '#1d5fb8', stops: ['politechnika', 'centrum', 'swietokrzyska', 'ratusz', 'gdanski'] },
+  { id: 'M2', col: '#d42027', stops: ['daszynskiego', 'onz', 'swietokrzyska', 'nowyswiat', 'kopernik', 'stadion', 'wilenski'] },
+];
+export const STATIONS = [
+  ['politechnika', 'Politechnika', 21, 2096], ['centrum', 'Centrum', -328, 722], ['swietokrzyska', 'Świętokrzyska', -484, 268], ['ratusz', 'Ratusz Arsenał', -962, -858], ['gdanski', 'Dworzec Gdański', -1419, -2287],
+  ['daszynskiego', 'Rondo Daszyńskiego', -2189, 825], ['onz', 'Rondo ONZ', -1152, 492], ['nowyswiat', 'Nowy Świat-Uniwersytet', 124, 76], ['kopernik', 'Centrum Nauki Kopernik', 1144, -269], ['stadion', 'Stadion Narodowy', 1898, -1038], ['wilenski', 'Dworzec Wileński', 1418, -1811],
+];
+export const RIDES = [ // where the app can take you, besides the current objective
+  ['Warszawa Centralna', 'Warszawa Centralna', -705, 905], ['Milk bar, Powiśle', 'Bar mleczny, Powiśle', 806, -22], ['Castle Square', 'Plac Zamkowy', -40, -1080], ['Palace of Culture', 'Pałac Kultury i Nauki', -500, 640],
+  ['University Library', 'Biblioteka Uniwersytecka', 685, -574], ['Dworzec Wileński', 'Dworzec Wileński', 1418, -1811], ['National Stadium', 'Stadion Narodowy', 1800, -500],
+];
+export const DRIVERS = [['Marek', 'WA 4471K'], ['Ola', 'WX 8820C'], ['Tomek', 'WE 3096P'], ['Beata', 'WI 5512R']];
+export const PLACES = { start: [-705, 905], halina: [392, 520], bar: [654, -45], square: [-88, -1118], market: [-192, -1367], column: [-112, -1085] };
 
 export const LETTER = [
   ['A letter from Grandpa Staszek', 'List od dziadka Staszka'],
@@ -24,21 +46,46 @@ export const NOTE = [
 ];
 export const SWITCHES = [['Neon', 'Neon'], ['Stove', 'Kuchenka'], ['Fridge', 'Lodówka'], ['Lights', 'Światło']], ORDER = [2, 1, 3, 0];
 
-export const HALINA = [
+export const TALK = {
+ halina: [
   ['Mrs Halina', ['Staszek’s nose and Hela’s stubborn look. You must be here for the keys.', 'Nos po Staszku, upór po Heli. Pewnie po klucze?']],
   ['Mrs Halina', ['Those two argued about soup for forty years. Radom or Opoczno. The whole street took sides.', 'Czterdzieści lat kłócili się o zupę. Radomska czy opoczyńska. Cała ulica była podzielona.']],
   ['Mrs Halina', ['Here. The big one is for the door, the small one is for show.', 'Proszę. Duży jest do drzwi, mały dla ozdoby.']],
   ['Mrs Halina', ['Go down the slope towards the river. And eat something, you look like a tourist.', 'Idź w dół skarpy, w stronę Wisły. I zjedz coś, wyglądasz jak turysta.']],
+],
+ kazimierz: [
+  ['Mr Kazimierz', ['Hela’s recipe book? I had it right here, on the organ. Then I played something with a bit of wind in it.', 'Zeszyt Heli? Leżał tutaj, na katarynce. A potem zagrałem coś z wiatrem.']],
+  ['Mr Kazimierz', ['Eight pages, all over the Old Town. Staszek wrote four and Hela wrote four. They never shared a pen.', 'Osiem kartek, po całym Starym Mieście. Cztery pisał Staszek, cztery Hela. Nigdy jednym piórem.']],
+  ['Mr Kazimierz', ['Go on foot when you see one. Paper is shy, and it does not trust wheels.', 'Jak zobaczysz kartkę, idź pieszo. Papier jest płochliwy i nie ufa kółkom.']],
+ ],
+ kazimierz2: [
+  ['Mr Kazimierz', ['All eight! Now, which half is which? You will know them by the way they talk.', 'Wszystkie osiem! A teraz: która do której połowy? Poznasz ich po tym, jak mówią.']],
+ ],
+};
+
+// The eight pages. half 0 is Radom, half 1 is Opoczno.
+export const PAGES = [
+  { half: 0, x: ['Peel 1.2 kg of potatoes. Weigh them. Weigh them again. In Radom we measured everything at work, and nobody died of soup.', 'Obrać 1,2 kg ziemniaków. Zważyć. Zważyć jeszcze raz. W Radomiu w pracy mierzyliśmy wszystko i nikt od zupy nie umarł.'] },
+  { half: 1, x: ['Flour: as much as it takes. My mother never owned a scale, and people walked from three villages for her dumplings.', 'Mąki tyle, ile zabierze. Moja mama nie miała wagi, a na jej pierogi szli z trzech wsi.'] },
+  { half: 1, x: ['The sour rye goes in last. If he says it goes in first, take away his spoon.', 'Żur na samym końcu. Jeśli on mówi, że na początku, zabierz mu łyżkę.'] },
+  { half: 0, x: ['The sour rye goes in FIRST. I tested both ways and I kept notes.', 'Żur NA POCZĄTKU. Sprawdziłem oba sposoby i mam notatki.'] },
+  { half: 0, x: ['Close the jar, then a quarter turn more. If it squeaks, oil the hinge on the cupboard while you are there.', 'Zakręcić słoik, potem jeszcze ćwierć obrotu. Jak skrzypi, to przy okazji naoliwić zawias w szafce.'] },
+  { half: 1, x: ['Lay the striped cloth before the guests come. A soup on a bare table is only hot water.', 'Obrus w paski połóż, zanim przyjdą goście. Zupa na gołym stole to tylko gorąca woda.'] },
+  { half: 1, x: ['Stir until your arm hurts, then sing one more verse. That is the right time.', 'Mieszaj, aż zaboli ręka, a potem jeszcze jedna zwrotka. Wtedy jest w sam raz.'] },
+  { half: 0, x: ['Stir for 11 minutes. The kitchen clock is 2 minutes slow, so stir for 9 by that clock.', 'Mieszać 11 minut. Zegar w kuchni spóźnia się 2 minuty, więc według niego 9.'] },
 ];
 
 // say: the objective; more: the line under it; to: a place on the map; do: what the key does there
-export const STEPS = [
+export const STEPS = [ // a saved game keeps the number of its step, so add new ones at the end of the story
   { id: 'letter', say: ['Read Grandpa’s letter', 'Przeczytaj list od dziadka'], more: ['Press E', 'Naciśnij E'], any: 'letter' },
   { id: 'keys', say: ['Get the keys from Mrs Halina', 'Odbierz klucze od pani Haliny'], more: ['Her flower stall is near Nowy Świat', 'Jej stragan z kwiatami jest przy Nowym Świecie'], to: 'halina', r: 3.4, key: ['Talk to Mrs Halina', 'Porozmawiaj z panią Haliną'], does: 'halina' },
   { id: 'bar', say: ['Go to the milk bar', 'Idź do baru mlecznego'], more: ['Down the slope in Powiśle', 'W dół skarpy, na Powiśle'], to: 'bar', r: 3.2, key: ['Unlock the door', 'Otwórz drzwi'], does: 'enter' },
   { id: 'note', say: ['Read the note on the counter', 'Przeczytaj kartkę na ladzie'], room: 'note', r: 1.9, key: ['Read the note', 'Przeczytaj kartkę'], does: 'note' },
   { id: 'power', say: ['Switch the power on', 'Włącz prąd'], more: ['The switchboard is on the wall to the right', 'Tablica jest na ścianie po prawej'], room: 'board', r: 1.9, key: ['Open the switchboard', 'Otwórz tablicę'], does: 'board' },
-  { id: 'free', say: ['Explore Warsaw', 'Zwiedzaj Warszawę'], more: ['Chapter 2 is not built yet', 'Rozdział 2 jeszcze nie powstał'], free: true },
+  { id: 'square', ch: 2, say: ['Find Mr Kazimierz on Castle Square', 'Znajdź pana Kazimierza na placu Zamkowym'], more: ['He plays the barrel organ. It is a long way, so take a scooter.', 'Gra na katarynce. To daleko, więc weź hulajnogę.'], to: 'kazimierz', r: 3.2, key: ['Talk to Mr Kazimierz', 'Porozmawiaj z panem Kazimierzem'], does: 'kazimierz' },
+  { id: 'pages', say: ['Catch the pages of the recipe book', 'Złap kartki z zeszytu'], more: ['Search the Old Town on foot', 'Szukaj pieszo po Starym Mieście'], pages: true },
+  { id: 'sort', say: ['Take the pages back to Mr Kazimierz', 'Zanieś kartki panu Kazimierzowi'], more: ['He is on Castle Square', 'Jest na placu Zamkowym'], to: 'kazimierz', r: 3.2, key: ['Show him the pages', 'Pokaż mu kartki'], does: 'sort' },
+  { id: 'free', say: ['Explore Warsaw', 'Zwiedzaj Warszawę'], more: ['Chapter 3 is not built yet', 'Rozdział 3 jeszcze nie powstał'], free: true },
 ];
 
 export const CREDITS = [

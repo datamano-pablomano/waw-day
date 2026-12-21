@@ -134,7 +134,7 @@ export class Traffic {
 // ---------- passers-by ----------
 export class Crowd {
   constructor(w, scene, src, n = 14) { this.w = w; this.p = Array.from({ length: n }, (_, i) => { const q = new Person(src[i % src.length]); q.root.visible = false; q.root.scale.setScalar(.95 + Math.random() * .08); scene.add(q.root); q.max = 1.1 + Math.random() * .5; q.off = (Math.random() - .5) * 1.1; return q; }); }
-  tick(dt, p, cam) {
+  tick(dt, p, solid = []) {
     const w = this.w;
     for (const q of this.p) {
       const r = q.root.position, d = q.n === undefined ? 1e9 : Math.hypot(r.x - p.x, r.z - p.z);
@@ -144,7 +144,7 @@ export class Crowd {
       }
       const tx = w.nx[q.to] + q.off, tz = w.nz[q.to] + q.off, dx = tx - r.x, dz = tz - r.z, l = Math.hypot(dx, dz), near = Math.hypot(p.x - r.x, p.z - r.z) < .9;
       if (l < .4) { q.from = q.n; q.n = q.to; this.next(q); continue; }
-      const v = near && dx * (p.x - r.x) + dz * (p.z - r.z) > 0 ? .25 : q.max; r.x += dx / l * v * dt; r.z += dz / l * v * dt; const sx = r.x - p.x, sz = r.z - p.z, sl = Math.hypot(sx, sz); if (sl < .7) { r.x += (sl > .01 ? sx / sl : 1) * (.7 - sl); r.z += (sl > .01 ? sz / sl : 0) * (.7 - sl); } r.y = w.height(r.x, r.z, r.y + .5); let a = Math.atan2(dx, dz) - q.root.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); q.root.rotation.y += a * Math.min(1, dt * 6);
+      const v = near && dx * (p.x - r.x) + dz * (p.z - r.z) > 0 ? .25 : q.max; r.x += dx / l * v * dt; r.z += dz / l * v * dt; const sx = r.x - p.x, sz = r.z - p.z, sl = Math.hypot(sx, sz); if (sl < .7) { r.x += (sl > .01 ? sx / sl : 1) * (.7 - sl); r.z += (sl > .01 ? sz / sl : 0) * (.7 - sl); } for (const [c, m] of solid) { const cx = r.x - c.x, cz = r.z - c.z, cl = Math.hypot(cx, cz); if (cl < m && cl > .01) { r.x = c.x + cx / cl * m; r.z = c.z + cz / cl * m; if (l < m + .5) { q.from = q.n; q.n = q.to; this.next(q); } } } r.y = w.height(r.x, r.z, r.y + .5); let a = Math.atan2(dx, dz) - q.root.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); q.root.rotation.y += a * Math.min(1, dt * 6);
       q.root.visible = !w.inside(r.x, r.z); if (q.root.visible) q.tick(dt, v);
     }
     this.warm = true;

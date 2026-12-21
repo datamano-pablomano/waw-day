@@ -100,6 +100,7 @@ for b in bl:
     if b['height'] or b['num_floors']: h=ht(b)
     else: h=float(np.median(hh[tr.query_nearest(c)])); near=tr.query(c.buffer(120)); h=float(np.median(hh[near])) if len(near) else h; h=min(h,18 if g.area>150 else 8); h=3.2 if g.area<40 else h
     n=(b['names'] or {}).get('primary')
+    if h<2.5 and g.area>100: h=24 if b['class']=='cathedral' else 10
     kind=0
     if h>55: kind=2
     elif h>24: kind=1

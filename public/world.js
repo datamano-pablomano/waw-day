@@ -125,18 +125,16 @@ export class World {
 
   // ---------- route finding ----------
   graph() {
-    const id = new Map(), nx = [], nz = [], adj = [], drive = new Map();
-    const node = (x, z) => { const k = (x + 30000) * 100000 + z + 30000; let n = id.get(k); if (n === undefined) { id.set(k, n = nx.length); nx.push(x / 10); nz.push(z / 10); adj.push([]); } return n; };
-    for (const o of this.roads) {
-      const ends = `${o.p[0]},${o.p[1]}`, ende = `${o.p[o.p.length - 2]},${o.p[o.p.length - 1]}`;
-      if (DRIVE(o.c) || o.c === 20) for (const e of [ends, ende]) { const k = (o.c === 20 ? 't' : 'd') + e; let a = drive.get(k); if (!a) drive.set(k, a = []); a.push(o); }
-      if (o.x || o.c < 2 || o.c > 15) continue;
-      const f = o.c <= 4 ? 2 : o.c <= 6 ? 1.25 : o.c === 12 ? 1.2 : 1;
-      for (let i = 0; i + 3 < o.p.length; i += 2) {
-        const a = node(o.p[i], o.p[i + 1]), b = node(o.p[i + 2], o.p[i + 3]), l = Math.hypot(nx[a] - nx[b], nz[a] - nz[b]) * f;
-        adj[a].push(b, l); adj[b].push(a, l);
-      }
-    }
+    this.drive = new Map(); // which roads and rails begin or end at a point
+    for (const o of this.roads) if (DRIVE(o.c) || o.c === 20) for (const e of [`${o.p[0]},${o.p[1]}`, `${o.p[o.p.length - 2]},${o.p[o.p.length - 1]}`]) { const k = (o.c === 20 ? 't' : 'd') + e; let a = this.drive.get(k); if (!a) this.drive.set(k, a = []); a.push(o); }
+    this.walk = this.net(o => !o.x && o.c >= 2 && o.c <= 15, c => c <= 4 ? 2 : c <= 6 ? 1.25 : c === 12 ? 1.2 : 1);
+    this.road = this.net(o => !o.x && o.c <= 8, c => c <= 6 ? 1 : 2.5);
+    Object.assign(this, { nx: this.walk.nx, nz: this.walk.nz, adj: this.walk.adj });
+  }
+  net(use, cost) {
+    const id = new Map(), nx = [], nz = [], adj = [], cls = [];
+    const node = (x, z, c) => { const k = (x + 30000) * 100000 + z + 30000; let n = id.get(k); if (n === undefined) { id.set(k, n = nx.length); nx.push(x / 10); nz.push(z / 10); adj.push([]); cls.push(c); } cls[n] = Math.min(cls[n], c); return n; };
+    for (const o of this.roads) if (use(o)) { const f = cost(o.c); for (let i = 0; i + 3 < o.p.length; i += 2) { const a = node(o.p[i], o.p[i + 1], o.c), b = node(o.p[i + 2], o.p[i + 3], o.c), l = Math.hypot(nx[a] - nx[b], nz[a] - nz[b]) * f; adj[a].push(b, l); adj[b].push(a, l); } }
     // keep only the biggest connected piece
     const comp = new Int32Array(nx.length).fill(-1); let best = -1, size = 0;
     for (let s = 0, c = 0; s < nx.length; s++) if (comp[s] < 0) {
@@ -144,21 +142,20 @@ export class World {
       while (st.length) { const a = st.pop(); n++; for (let i = 0; i < adj[a].length; i += 2) if (comp[adj[a][i]] < 0) { comp[adj[a][i]] = c; st.push(adj[a][i]); } }
       if (n > size) { size = n; best = c; } c++;
     }
-    this.nGrid = new Map();
-    for (let i = 0; i < nx.length; i++) if (comp[i] === best) this.put(this.nGrid, nx[i], nz[i], nx[i], nz[i], i);
-    Object.assign(this, { nx, nz, adj, drive });
+    const grid = new Map(); for (let i = 0; i < nx.length; i++) if (comp[i] === best) this.put(grid, nx[i], nz[i], nx[i], nz[i], i);
+    return { nx, nz, adj, cls, grid };
   }
-  node(x, z) {
+  node(x, z, net = this.walk, ok = null) {
     let b = -1, bd = 1e9; const i0 = Math.floor((x - X0) / 20), j0 = Math.floor((z - Z0) / 20);
-    for (let r = 0; r < 12; r++) {
+    for (let r = 0; r < 14; r++) {
       for (let i = i0 - r; i <= i0 + r; i++) for (let j = j0 - r; j <= j0 + r; j++) if (Math.max(Math.abs(i - i0), Math.abs(j - j0)) === r)
-        for (const n of this.nGrid.get(i + j * 1000) || []) { const d = Math.hypot(this.nx[n] - x, this.nz[n] - z); if (d < bd) { bd = d; b = n; } }
+        for (const n of net.grid.get(i + j * 1000) || []) { if (ok && !ok(n)) continue; const d = Math.hypot(net.nx[n] - x, net.nz[n] - z); if (d < bd) { bd = d; b = n; } }
       if (b >= 0 && bd < r * 20) break;
     }
     return b;
   }
-  route(ax, az, bx, bz) {
-    const { nx, nz, adj } = this, s = this.node(ax, az), e = this.node(bx, bz); if (s < 0 || e < 0) return [];
+  route(ax, az, bx, bz, net = this.walk) {
+    const { nx, nz, adj } = net, s = this.node(ax, az, net), e = this.node(bx, bz, net); if (s < 0 || e < 0) return [];
     const g = new Map([[s, 0]]), from = new Map(), heap = [[0, s]], closed = new Set();
     const push = v => { let i = heap.push(v) - 1; while (i && heap[(i - 1) >> 1][0] > heap[i][0]) { const p = (i - 1) >> 1;[heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
     const pop = () => { const t = heap[0], l = heap.pop(); if (heap.length) { heap[0] = l; let i = 0; for (; ;) { let m = i, a = 2 * i + 1; if (a < heap.length && heap[a][0] < heap[m][0]) m = a; if (a + 1 < heap.length && heap[a + 1][0] < heap[m][0]) m = a + 1; if (m === i) break;[heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return t; };
@@ -270,15 +267,15 @@ export class World {
   // ---------- buildings ----------
   buildBuildings() {
     const big = 480, sets = new Map();
-    const warm = ['#d9c9a8', '#cdb894', '#c9b9a4', '#d6c2a0', '#bfa988', '#cbb0a0', '#c7c0b2', '#b9a58c', '#dccfb8', '#c4a184'], pale = ['#c9c5bb', '#d3cec2', '#bdb8ae', '#cfc4b0', '#c2c4c4'], glass = ['#8fa3ad', '#7f929c', '#9aa8ac', '#6f838e'];
+    const town = ['#d9a760', '#c98a63', '#8fa07a', '#e0c890', '#c77a5c', '#d8b8a0', '#a9b0a0', '#e2b56f', '#b9695a', '#cfc0a0'], warm = ['#d9c9a8', '#cdb894', '#c9b9a4', '#d6c2a0', '#bfa988', '#cbb0a0', '#c7c0b2', '#b9a58c', '#dccfb8', '#c4a184'], pale = ['#c9c5bb', '#d3cec2', '#bdb8ae', '#cfc4b0', '#c2c4c4'], glass = ['#8fa3ad', '#7f929c', '#9aa8ac', '#6f838e'];
     const C = new THREE.Color(), R = new THREE.Color();
     this.buildings.forEach((o, bi) => {
       const cx = (o.box[0] + o.box[2]) / 2, cz = (o.box[1] + o.box[3]) / 2, key = Math.floor((cx - X0) / big) + ',' + Math.floor((cz - Z0) / big);
       let s = sets.get(key); if (!s) sets.set(key, s = { p: [], n: [], c: [], u: [], t: [], i: [] });
       const seed = rnd(o.g), k = o.k || 0, old = cx > -900 && cx < 200 && cz < -720 && cz > -1900;
-      const pal = k === 0 ? warm : k === 1 ? pale : glass; C.set(k === 3 ? '#cdbd9b' : pal[Math.floor(seed * pal.length)]).multiplyScalar(.8);
+      const pal = k === 0 ? (old ? town : warm) : k === 1 ? pale : glass; C.set(k === 3 ? '#cdbd9b' : pal[Math.floor(seed * pal.length)]).multiplyScalar(.8);
       const y0 = o.y + (o.m || 0) - (o.m ? 0 : 3), roofH = o.i || o.s ? o.q : 0, top = o.y + o.h - (o.i || o.s ? Math.min(roofH, o.h - (o.m || 0) - .1) : 0);
-      const cell = [2.7, 3.1, 1.6, 3][k], shop = k === 0 && o.h > 9 && !o.m && rnd(o.g + .5) > .45 ? 1 : 0;
+      const cell = [2.7, 3.1, 1.6, 3][k], shop = k === 0 && o.h > 9 && !o.m && rnd(o.g + .5) > (old ? .62 : .45) ? 1 : 0;
       const wall = (r, flip) => {
         const n = r.length;
         for (let i = 0; i < n; i += 2) {
