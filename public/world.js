@@ -1,5 +1,6 @@
 // The city: terrain, painted ground, buildings, water, bridges, trees, lamps, and the lookups the game needs.
 import * as THREE from './lib/three.module.min.js';
+import { prepareLandmarks, buildLandmarks, tickLandmarks } from './landmarks/index.js';
 
 export const X0 = -2400, Z0 = -2520, W = 4800, D = 5040, S = 20;
 const CH = 240, NX = W / CH, NZ = D / CH;
@@ -23,10 +24,11 @@ export class World {
     names.forEach((n, i) => this[n] = got[i]);
     const pause = () => new Promise(r => setTimeout(r));
     this.pts = Object.fromEntries(this.points.map(p => [p.k, p.p]));
-    this.index(); progress(.68); await pause();
+    prepareLandmarks(this); this.index(); progress(.68); await pause();
     this.graph(); progress(.76); await pause();
     this.ground(); progress(.86); await pause();
     this.buildBuildings(); progress(.96); await pause();
+    this.landmarks = buildLandmarks(this); progress(.98); await pause();
     this.water(); this.buildBridges(); this.plants(); progress(1);
   }
 
@@ -282,6 +284,7 @@ export class World {
     const town = ['#d9a760', '#c98a63', '#8fa07a', '#e0c890', '#c77a5c', '#d8b8a0', '#a9b0a0', '#e2b56f', '#b9695a', '#cfc0a0'], warm = ['#d9c9a8', '#cdb894', '#c9b9a4', '#d6c2a0', '#bfa988', '#cbb0a0', '#c7c0b2', '#b9a58c', '#dccfb8', '#c4a184'], pale = ['#c9c5bb', '#d3cec2', '#bdb8ae', '#cfc4b0', '#c2c4c4'], glass = ['#8fa3ad', '#7f929c', '#9aa8ac', '#6f838e'];
     const C = new THREE.Color(), R = new THREE.Color();
     this.buildings.forEach((o, bi) => {
+      if (o.hide) return; // a landmark stands here
       const cx = (o.box[0] + o.box[2]) / 2, cz = (o.box[1] + o.box[3]) / 2, key = Math.floor((cx - X0) / big) + ',' + Math.floor((cz - Z0) / big);
       let s = sets.get(key); if (!s) sets.set(key, s = { p: [], n: [], c: [], u: [], t: [], i: [] });
       const seed = rnd(o.g), k = o.k || 0, old = cx > -900 && cx < 200 && cz < -720 && cz > -1900;
@@ -463,7 +466,7 @@ export class World {
       this.group.add(g); this.pl.set(k, { lv, g });
     }
   }
-  tick(t, x, z, range) { this.uniforms.time.value = t; this.waves.offset.set(t * .006, t * .004); if (!this.detail(x, z)) this.grow(x, z, range); }
+  tick(t, x, z, range) { tickLandmarks(this, x, z); this.uniforms.time.value = t; this.waves.offset.set(t * .006, t * .004); if (!this.detail(x, z)) this.grow(x, z, range); }
 }
 
 const NOISE = `
