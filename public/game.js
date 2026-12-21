@@ -192,10 +192,11 @@ const minutes = m => Math.max(1, Math.round(m / 9 / 60)), price = m => { const v
 function goal() { const s = step(); return s.pages ? pages.nearest(G.pos) : s.to ? place[s.to] : null; }
 function openPhone() { dismount(); G.mode = 'phone'; document.exitPointerLock?.(); phone(ride.state ? 'trip' : 'home'); show('phone'); }
 function closePhone() { show('phone', false); play(); }
+const BEAVER = '<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#7a4a28"><circle cx="15" cy="17" r="8"/><circle cx="49" cy="17" r="8"/><path d="M32 9c15 0 23 10 23 23 0 14-10 23-23 23S9 46 9 32C9 19 17 9 32 9z"/></g><circle cx="15" cy="17" r="4" fill="#d9a06b"/><circle cx="49" cy="17" r="4" fill="#d9a06b"/><path d="M27 42h10v13a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2z" fill="#fff"/><path d="M32 43v14" stroke="#b9b2a6" stroke-width="1.4"/><ellipse cx="24" cy="38" rx="10" ry="8" fill="#d9a06b"/><ellipse cx="40" cy="38" rx="10" ry="8" fill="#d9a06b"/><ellipse cx="32" cy="31" rx="6.5" ry="4.6" fill="#2a1a12"/><circle cx="21" cy="25" r="3" fill="#1c120c"/><circle cx="43" cy="25" r="3" fill="#1c120c"/></svg>';
 function phone(view, msg) {
   const o = $('scr'); o.className = view; o.replaceChildren(); const el = (n, c, x, to = o) => { const e = document.createElement(n); if (c) e.className = c; if (x) e.textContent = x; to.append(e); return e; };
-  if (view === 'home') { el('div', 'clk', '16:' + String(20 + Math.floor(G.time / 60) % 40).padStart(2, '0')); el('div', 'city', 'Warszawa'); const b = el('button', 'app'); el('i', '', S.RIDE, b); el('span', '', S.RIDE, b); b.onclick = () => phone('list'); b.focus({ preventScroll: true }); return; }
-  const top = el('header'); el('b', '', S.RIDE, top); el('span', '', view === 'list' ? T('whereTo') : '', top);
+  if (view === 'home') { el('div', 'clk', '16:' + String(20 + Math.floor(G.time / 60) % 40).padStart(2, '0')); el('div', 'city', 'Warszawa'); const b = el('button', 'app'); el('i', '', '', b).innerHTML = BEAVER; el('span', '', S.RIDE, b); b.onclick = () => phone('list'); b.focus({ preventScroll: true }); return; }
+  const top = el('header'); el('i', '', '', top).innerHTML = BEAVER; el('b', '', S.RIDE, top); el('span', '', view === 'list' ? T('whereTo') : '', top);
   if (view === 'list') {
     if (msg) el('p', 'err', msg); const g0 = goal(), list = [...(g0 ? [[T('goal'), g0.x, g0.z, t(step().say)]] : []), ...S.RIDES.map(r => [r[lang], r[2], r[3]])].map(r => ({ r, d: Math.hypot(r[1] - G.pos.x, r[2] - G.pos.z) * 1.35 })).filter(e => e.d > 250);
     list.forEach(({ r, d }, i) => { const b = el('button', 'dst' + (i === 0 && g0 && r[3] ? ' goal' : '')); const l = el('div', '', '', b); el('b', '', r[0], l); el('small', '', r[3] || `${minutes(d)} ${T('min')}`, l); el('em', '', price(d), b); b.onclick = () => { const w = S.DRIVERS[Math.floor(Math.random() * S.DRIVERS.length)]; if (!ride.order(G.pos, { x: r[1], z: r[2] })) return phone('list', T('noCar')); ride.who = w; ride.name = r[0]; ride.cost = price(ride.trip.len); phone('trip'); }; }); el('footer', '', T('pay')); return;
@@ -214,11 +215,11 @@ function board2() { G.car = true; ride.state = 'riding'; ride.go(ride.trip); rid
 function arrive() { // out on the pavement, on the right-hand side
   const p = V(ride.x - Math.cos(ride.a) * 4, 0, ride.z + Math.sin(ride.a) * 4); G.car = false; show('skip', false); if (world.inside(p.x, p.z)) { const n = world.node(ride.x, ride.z); p.set(world.nx[n], 0, world.nz[n]); } world.collide(Object.assign(p, { y: ride.y }), .5); const y = ride.y; leave(p); G.pos.y = world.height(p.x, p.z, y); G.face = G.yaw = ride.a; ride.leave();
 }
-function skipCar() { if (G.busy) return; fade(() => { if (!G.car) return; ride.d = ride.l.len - .1; ride.i = ride.l.at.length - 1; ride.a = undefined; ride.y = undefined; ride.i = Math.max(1, ride.l.at.length - 2); ride.d = Math.max(0, ride.l.len - 1); ride.i = 1; ride.place(); arrive(); }); }
+function skipCar() { if (G.busy) return; fade(() => { if (!G.car) return; ride.d = Math.max(0, ride.l.len - 1); ride.i = 1; ride.a = ride.y = undefined; ride.place(); arrive(); }); }
 
 const ACT = {
   metro() { openMetro(metro.near(G.pos)); },
-  car() { dismount(); board2(); },
+  car() { dismount(); fade(board2); },
   letter() { paper(S.LETTER, () => { next(); setTimeout(() => hint('hScoot', 9000), 1500); }); },
   halina() { talk('halina', 'halina', next); },
   kazimierz() { talk('kazimierz', 'kazimierz', next); },
@@ -290,13 +291,16 @@ function camera(dt) {
   let d = far; for (let q = .4; q <= far; q += .2) { const x = look.x + dx * (q + .25), y = look.y + dy * q, z = look.z + dz * (q + .25); if (G.in ? Math.abs(x) > 4.85 || z > 3.8 || z < -3.85 : (world.inside(x, z)?.h ?? -1) + G.pos.y > y || world.land(x, z) > y - .25) { d = Math.max(.35, q - .2); break; } }
   G.dist = d < (G.dist ?? far) ? d : (G.dist ?? far) + (d - (G.dist ?? far)) * Math.min(1, dt * 4); cam.position.set(look.x + dx * G.dist, look.y + dy * G.dist, look.z + dz * G.dist); cam.lookAt(look); me.root.visible = !G.car && G.dist > .7;
 }
+const clear = (ax, az, bx, bz) => { const n = Math.ceil(Math.hypot(bx - ax, bz - az)); for (let i = 1; i < n; i++) if (world.inside(ax + (bx - ax) * i / n, az + (bz - az) * i / n)) return false; return true; }; // no house on the straight line
+const called = () => !G.in && !G.car && ride.state === 'waiting' && Math.hypot(ride.x - G.pos.x, ride.z - G.pos.z) > 4;
 function tasks() {
   $('skT').textContent = T('skipRide');
   if (G.car) { pin.visible = false; return; }
-  const s = step(), p = s.any ? null : s.pages ? pages.nearest(G.pos) : s.room ? place[s.room] : place[s.to]; let can = null;
+  const s = step(); let p = s.any ? null : s.pages ? pages.nearest(G.pos) : s.room ? place[s.room] : place[s.to]; let can = null;
   if (s.any) can = s.any; else if (p && s.does && Math.hypot(G.pos.x - p.x, G.pos.z - p.z) < s.r && !!s.room === G.in) can = s.does; else if (s.id === 'power' && Math.hypot(G.pos.x - place.note.x, G.pos.z - place.note.z) < 1.9) can = 'note';
   let label = can && (can === 'letter' ? s.say : can === 'note' ? S.STEPS[3].key : s.key);
   if (!G.in && ride.state === 'waiting' && Math.hypot(ride.x - G.pos.x, ride.z - G.pos.z) < 5) { can = 'car'; label = S.T.getIn; }
+  if (called()) p = ride; // the ordered car has come: the pin and the route lead to it
   if (!can && !G.in && metro.near(G.pos)) { can = 'metro'; label = S.T.goDown; }
   if (can !== G.can) { G.can = can; $('kT').textContent = can ? t(label) : ''; } show('key', !!can && G.mode === 'play');
   if (!G.in) { G.near = G.ride ? -1 : scooters.near(G.pos.x, G.pos.z); if (G.near >= 0 && !can && G.mode === 'play') { $('kK').textContent = 'F'; $('kT').textContent = T('takeS'); show('key'); G.can = undefined; } else $('kK').textContent = 'E'; } else $('kK').textContent = 'E';
@@ -305,7 +309,7 @@ function tasks() {
   if (!G.in && p && G.time > (G.routeAt || 0)) { // a new route only when there is none or the player has left it
     G.routeAt = G.time + .5; const x = G.pos.x, z = G.pos.z, r = G.route, e = r[r.length - 1]; let off = 1e9;
     for (let i = 1; i < Math.min(r.length, 30); i++) { const [ax, az] = r[i - 1], dx = r[i][0] - ax, dz = r[i][1] - az, q = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); off = Math.min(off, Math.hypot(x - ax - dx * q, z - az - dz * q)); }
-    if (Math.hypot(p.x - x, p.z - z) < 22) G.route = [[x, z], [p.x, p.z]]; else if (off > 14 || !e || Math.hypot(e[0] - p.x, e[1] - p.z) > 6) G.route = world.route(x, z, p.x, p.z);
+    if (Math.hypot(p.x - x, p.z - z) < 22 && clear(x, z, p.x, p.z)) G.route = [[x, z], [p.x, p.z]]; else if (off > 14 || !e || r.length < 3 || Math.hypot(e[0] - p.x, e[1] - p.z) > 6) G.route = world.route(x, z, p.x, p.z);
   }
   if (G.in || !p) { G.route = []; }
 }
@@ -314,7 +318,7 @@ function minimap() {
   const c = mm, w = c.canvas.width, h = c.canvas.height, k = world.mapK, z = 1.5; show('map', !G.in); if (G.in) return;
   c.save(); c.fillStyle = '#e9e4d8'; c.fillRect(0, 0, w, h); c.translate(w / 2, h * .62); c.rotate(G.yaw + Math.PI); c.scale(z, z); c.drawImage(world.map, -(G.pos.x - X0) * k * (1 / k), -(G.pos.z - Z0) * (1), world.map.width / k, world.map.height / k);
   const M = (x, y) => [x - G.pos.x, y - G.pos.z]; if (G.route.length > 1) { c.lineJoin = c.lineCap = 'round'; for (const [q, l] of [['#fff', 8], ['#1b62c4', 5]]) { c.strokeStyle = q; c.lineWidth = l; c.beginPath(); c.moveTo(0, 0); trimmed().forEach(p => c.lineTo(...M(...p))); c.stroke(); } }
-  c.restore(); c.font = '700 15px Barlow, sans-serif'; const s = step(), p = s.pages ? pages.nearest(G.pos) : place[s.to]; if (p) { let dx = (p.x - G.pos.x) * z, dy = (p.z - G.pos.z) * z; const a = G.yaw + Math.PI; let x = dx * Math.cos(a) - dy * Math.sin(a) + w / 2, y = dx * Math.sin(a) + dy * Math.cos(a) + h * .62; x = Math.max(14, Math.min(w - 14, x)); y = Math.max(14, Math.min(h - 14, y)); c.fillStyle = '#d42027'; c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, 12, 0, 7); c.fill(); c.stroke(); }
+  c.restore(); c.font = '700 15px Barlow, sans-serif'; const s = step(), p = called() ? ride : s.pages ? pages.nearest(G.pos) : place[s.to]; if (p) { let dx = (p.x - G.pos.x) * z, dy = (p.z - G.pos.z) * z; const a = G.yaw + Math.PI; let x = dx * Math.cos(a) - dy * Math.sin(a) + w / 2, y = dx * Math.sin(a) + dy * Math.cos(a) + h * .62; x = Math.max(14, Math.min(w - 14, x)); y = Math.max(14, Math.min(h - 14, y)); c.fillStyle = '#d42027'; c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, 12, 0, 7); c.fill(); c.stroke(); }
   c.save(); c.translate(w / 2, h * .62); c.rotate(G.yaw - G.face); c.fillStyle = '#d42027'; c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(0, -20); c.lineTo(14, 15); c.lineTo(0, 7); c.lineTo(-14, 15); c.closePath(); c.fill(); c.stroke(); c.restore();
   if (G.route.length > 1) { const r = trimmed(); let d = Math.hypot(r[0][0] - G.pos.x, r[0][1] - G.pos.z); for (let i = 1; i < r.length; i++) d += Math.hypot(r[i][0] - r[i - 1][0], r[i][1] - r[i - 1][1]); $('dist').textContent = d > 950 ? (d / 1000).toFixed(1).replace('.', lang ? ',' : '.') + ' km' : Math.round(d / 10) * 10 + ' m'; } else $('dist').textContent = '';
   for (const [q, r, col] of [[scooters.at, 5, '#1b62c4'], [Object.values(metro.at).map(m => m.p), 9, '#7a1f8a'], ...(ride.state && ride.state !== 'leaving' && !G.car ? [[[ride], 10, '#12a08a']] : []), ...(s.pages ? [[pages.left(), 8, '#e8a200']] : [])]) for (const o of q) { const dx = (o.x - G.pos.x) * z, dy = (o.z - G.pos.z) * z, a = G.yaw + Math.PI; if (o.gone || dx * dx + dy * dy > 120000) continue; c.fillStyle = col; c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.beginPath(); c.arc(dx * Math.cos(a) - dy * Math.sin(a) + w / 2, dx * Math.sin(a) + dy * Math.cos(a) + h * .62, r, 0, 7); c.fill(); c.stroke(); }
@@ -351,6 +355,7 @@ export function frame(dt) {
     sun.target.position.set(Math.round(cx / tx / 8) * tx * 8, G.mode === 'title' || G.film ? 40 : G.pos.y, Math.round(cz / tx / 8) * tx * 8); sun.position.copy(sun.target.position).addScaledVector(SUN, 330); sky.position.copy(cam.position); sky.material.uniforms.t.value = G.time;
   }
   if (G.lit) neonOut.material.opacity = Math.sin(G.time * 31) > .985 ? .6 : 1;
+  $('tel').hidden = G.mode !== 'play' || G.in || !!G.car;
   renderer.render(scene, cam);
 }
 function loop() { const dt = Math.min(.06, clock.getDelta()); frame(dt); if (G.mode === 'play') { slow += (dt - slow) * .02; if (slow > .045 && quality > 0 && G.time > 40 && !G.eased) { G.eased = true; renderer.setPixelRatio(Math.min(1, devicePixelRatio)); resize(); } } if (!G.hold) requestAnimationFrame(loop); }
@@ -365,7 +370,7 @@ async function boot() {
     const [sx, sz] = openSpot(S.PLACES.start, 2); place.start = V(sx, world.height(sx, sz), sz); const r = world.route(sx, sz, place.halina.x, place.halina.z), q = r[Math.min(6, r.length - 1)] || [sx + 1, sz]; place.startYaw = Math.atan2(q[0] - sx, q[1] - sz); G.face = G.yaw = place.startYaw;
     pin = new THREE.Sprite(new THREE.SpriteMaterial({ depthTest: false, fog: false, toneMapped: false, map: canvasTex(128, 160, g => { g.fillStyle = '#fff'; g.beginPath(); g.arc(64, 62, 54, .7, Math.PI - .7, true); g.lineTo(64, 154); g.closePath(); g.fill(); g.fillStyle = '#d42027'; g.beginPath(); g.arc(64, 62, 45, .72, Math.PI - .72, true); g.lineTo(64, 140); g.closePath(); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(64, 60, 17, 0, 7); g.fill(); }) })); pin.renderOrder = 9; pin.visible = false; scene.add(pin);
     columnStandIn(); oldTown(); scooters = new Scooters(world, scooter, [place.start, place.halina, place.bar, place.kazimierz], store.get('scoot', {})); pages = new Pages(world, S.PLACES.market, S.PAGES, store.get('pages', [])); organ = new Organ(); organ.on = !!sound;
-    metro = new Metro(world, S.LINES, S.STATIONS, openSpot, canvasTex, place.solid); train = new Train(scene, [src.f001, src.m002, src.f005, src.m024], Person, canvasTex);
+    metro = new Metro(world, S.LINES, S.STATIONS, openSpot, canvasTex, place.solid); world.solid = place.solid; train = new Train(scene, [src.f001, src.m002, src.f005, src.m024], Person, canvasTex);
     traffic = new Traffic(world, world.group, [14, 30, 44][quality]); ride = new Ride(world, traffic, S.RIDE, canvasTex); crowd = new Crowd(world, world.group, [src.f001, src.m002, src.m024, src.f005], [6, 14, 20][quality]); leave(place.start); bar(1);
     G.mode = 'title'; show('load', false); show('title'); menu('main'); $('nav').firstChild.focus({ preventScroll: true }); loop();
   } catch (e) { console.error(e); $('lT').textContent = T('error'); }

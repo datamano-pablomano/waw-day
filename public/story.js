@@ -35,31 +35,31 @@ export const DRIVERS = [['Marek', 'WA 4471K'], ['Ola', 'WX 8820C'], ['Tomek', 'W
 export const PLACES = { start: [-705, 905], halina: [392, 520], bar: [654, -45], square: [-88, -1118], market: [-192, -1367], column: [-112, -1085] };
 
 export const LETTER = [
-  ['A letter from Grandpa Staszek', 'List od dziadka Staszka'],
-  ['My dear,\n\nI am from Radom and your grandmother is from Opoczno. We met at a dance in Przysucha, because it was halfway. When your parents moved to Warsaw, we came after them and opened a milk bar, so that somebody would feed them.\n\nNow it is yours. Mrs Halina has the keys. She sells flowers near Nowy Świat and knows everything, so be polite.\n\nDo not look for us. We are at the sanatorium in Ciechocinek, and Hela is winning at bridge.\n\nGrandpa Staszek',
-    'Kochanie,\n\nja jestem z Radomia, a babcia z Opoczna. Poznaliśmy się na zabawie w Przysusze, bo to w połowie drogi. Kiedy twoi rodzice przenieśli się do Warszawy, pojechaliśmy za nimi i otworzyliśmy bar mleczny, żeby ktoś ich karmił.\n\nTeraz jest twój. Klucze ma pani Halina. Sprzedaje kwiaty przy Nowym Świecie i wie wszystko, więc bądź uprzejmie.\n\nNie szukaj nas. Jesteśmy w sanatorium w Ciechocinku i Hela wygrywa w brydża.\n\nDziadek Staszek'],
+  ['A letter from Grandpa Felek', 'List od dziadka Felka'],
+  ['My dear,\n\nI am from Radom and your grandmother is from Opoczno. We met in Warsaw, on the Old Town Market Square. We had each come for one day. I asked her for the time, although I was wearing a watch, and we both missed our trains.\n\nYears later your parents moved to Warsaw. We came after them and opened a milk bar, so that somebody would feed them.\n\nNow it is yours. Mrs Halina has the keys. She sells flowers near Nowy Świat and knows everything, so be polite.\n\nDo not look for us. We are at the sanatorium in Ciechocinek, and Marysia is winning at bridge.\n\nGrandpa Felek',
+    'Kochanie,\n\nja jestem z Radomia, a babcia z Opoczna. Poznaliśmy się w Warszawie, na Rynku Starego Miasta. Każde z nas przyjechało tylko na jeden dzień. Zapytałem ją o godzinę, chociaż miałem na ręku zegarek, i oboje spóźniliśmy się na pociąg.\n\nPo latach twoi rodzice przenieśli się do Warszawy. Pojechaliśmy za nimi i otworzyliśmy bar mleczny, żeby ktoś ich karmił.\n\nTeraz jest twój. Klucze ma pani Halina. Sprzedaje kwiaty przy Nowym Świecie i wie wszystko, więc bądź uprzejmie.\n\nNie szukaj nas. Jesteśmy w sanatorium w Ciechocinku i Marysia wygrywa w brydża.\n\nDziadek Felek'],
 ];
 export const NOTE = [
   ['The note on the counter', 'Kartka na ladzie'],
-  ['Staszek did the wiring himself, the Radom way, so nobody else understands it. Switch it on in this order:\n\n1. The fridge first, because milk does not wait.\n2. Then the stove.\n3. Then the lights inside.\n4. The neon last. It likes to make an entrance.\n\nThe striped tablecloths are from my mother in Opoczno. Do not put hot pots on them.\n\nGrandma Hela',
-    'Staszek sam kładł instalację, po radomsku, więc nikt inny jej nie rozumie. Włączaj w tej kolejności:\n\n1. Najpierw lodówka, bo mleko nie czeka.\n2. Potem kuchenka.\n3. Potem światło na sali.\n4. Neon na końcu. Lubi mieć wejście.\n\nObrusy w pasy są od mojej mamy z Opoczna. Nie stawiaj na nich gorących garnków.\n\nBabcia Hela'],
+  ['Felek did the wiring himself, the Radom way, so nobody else understands it. Switch it on in this order:\n\n1. The fridge first, because milk does not wait.\n2. Then the stove.\n3. Then the lights inside.\n4. The neon last. It likes to make an entrance.\n\nThe striped tablecloths are from my mother in Opoczno. Do not put hot pots on them.\n\nGrandma Marysia',
+    'Felek sam kładł instalację, po radomsku, więc nikt inny jej nie rozumie. Włączaj w tej kolejności:\n\n1. Najpierw lodówka, bo mleko nie czeka.\n2. Potem kuchenka.\n3. Potem światło na sali.\n4. Neon na końcu. Lubi mieć wejście.\n\nObrusy w pasy są od mojej mamy z Opoczna. Nie stawiaj na nich gorących garnków.\n\nBabcia Marysia'],
 ];
 export const SWITCHES = [['Neon', 'Neon'], ['Stove', 'Kuchenka'], ['Fridge', 'Lodówka'], ['Lights', 'Światło']], ORDER = [2, 1, 3, 0];
 
 export const TALK = {
  halina: [
-  ['Mrs Halina', ['Staszek’s nose and Hela’s stubborn look. You must be here for the keys.', 'Nos po Staszku, upór po Heli. Pewnie po klucze?']],
+  ['Mrs Halina', ['Felek’s nose and Marysia’s stubborn look. You must be here for the keys.', 'Nos po Felku, upór po Marysi. Pewnie po klucze?']],
   ['Mrs Halina', ['Those two argued about soup for forty years. Radom or Opoczno. The whole street took sides.', 'Czterdzieści lat kłócili się o zupę. Radomska czy opoczyńska. Cała ulica była podzielona.']],
   ['Mrs Halina', ['Here. The big one is for the door, the small one is for show.', 'Proszę. Duży jest do drzwi, mały dla ozdoby.']],
   ['Mrs Halina', ['Go down the slope towards the river. And eat something, you look like a tourist.', 'Idź w dół skarpy, w stronę Wisły. I zjedz coś, wyglądasz jak turysta.']],
 ],
  kazimierz: [
-  ['Mr Kazimierz', ['Hela’s recipe book? I had it right here, on the organ. Then I played something with a bit of wind in it.', 'Zeszyt Heli? Leżał tutaj, na katarynce. A potem zagrałem coś z wiatrem.']],
-  ['Mr Kazimierz', ['Eight pages, all over the Old Town. Staszek wrote four and Hela wrote four. They never shared a pen.', 'Osiem kartek, po całym Starym Mieście. Cztery pisał Staszek, cztery Hela. Nigdy jednym piórem.']],
+  ['Mr Kazimierz', ['Marysia’s recipe book? I had it right here, on the organ. Then I played something with a bit of wind in it.', 'Zeszyt Marysi? Leżał tutaj, na katarynce. A potem zagrałem coś z wiatrem.']],
+  ['Mr Kazimierz', ['Eight pages, all over the Old Town. Felek wrote four and Marysia wrote four. They met on the market square there, so of course the wind took it all back.', 'Osiem kartek, po całym Starym Mieście. Cztery pisał Felek, cztery Marysia. Tam na rynku się poznali, więc wiatr wszystko zaniósł z powrotem.']],
   ['Mr Kazimierz', ['Go on foot when you see one. Paper is shy, and it does not trust wheels.', 'Jak zobaczysz kartkę, idź pieszo. Papier jest płochliwy i nie ufa kółkom.']],
  ],
  kazimierz2: [
-  ['Mr Kazimierz', ['All eight! Now, which half is which? You will know them by the way they talk.', 'Wszystkie osiem! A teraz: która do której połowy? Poznasz ich po tym, jak mówią.']],
+  ['Mr Kazimierz', ['All eight! Now, which half is which? You will know them by the way they talk. He asked her for the time with a watch on his wrist, and she told him to look at it.', 'Wszystkie osiem! A teraz: która do której połowy? Poznasz ich po tym, jak mówią. On zapytał ją o godzinę z zegarkiem na ręku, a ona kazała mu na niego spojrzeć.']],
  ],
 };
 
@@ -83,7 +83,7 @@ export const STEPS = [ // a saved game keeps the number of its step, so add new 
   { id: 'note', say: ['Read the note on the counter', 'Przeczytaj kartkę na ladzie'], room: 'note', r: 1.9, key: ['Read the note', 'Przeczytaj kartkę'], does: 'note' },
   { id: 'power', say: ['Switch the power on', 'Włącz prąd'], more: ['The switchboard is on the wall to the right', 'Tablica jest na ścianie po prawej'], room: 'board', r: 1.9, key: ['Open the switchboard', 'Otwórz tablicę'], does: 'board' },
   { id: 'square', ch: 2, say: ['Find Mr Kazimierz on Castle Square', 'Znajdź pana Kazimierza na placu Zamkowym'], more: ['He plays the barrel organ. It is a long way, so take a scooter.', 'Gra na katarynce. To daleko, więc weź hulajnogę.'], to: 'kazimierz', r: 3.2, key: ['Talk to Mr Kazimierz', 'Porozmawiaj z panem Kazimierzem'], does: 'kazimierz' },
-  { id: 'pages', say: ['Catch the pages of the recipe book', 'Złap kartki z zeszytu'], more: ['Search the Old Town on foot', 'Szukaj pieszo po Starym Mieście'], pages: true },
+  { id: 'pages', say: ['Catch the pages of the recipe book', 'Złap kartki z zeszytu'], more: ['Search on foot around the Old Town Market Square', 'Szukaj pieszo wokół Rynku Starego Miasta'], pages: true },
   { id: 'sort', say: ['Take the pages back to Mr Kazimierz', 'Zanieś kartki panu Kazimierzowi'], more: ['He is on Castle Square', 'Jest na placu Zamkowym'], to: 'kazimierz', r: 3.2, key: ['Show him the pages', 'Pokaż mu kartki'], does: 'sort' },
   { id: 'free', say: ['Explore Warsaw', 'Zwiedzaj Warszawę'], more: ['Chapter 3 is not built yet', 'Rozdział 3 jeszcze nie powstał'], free: true },
 ];

@@ -127,6 +127,7 @@ export class World {
   graph() {
     this.drive = new Map(); // which roads and rails begin or end at a point
     for (const o of this.roads) if (DRIVE(o.c) || o.c === 20) for (const e of [`${o.p[0]},${o.p[1]}`, `${o.p[o.p.length - 2]},${o.p[o.p.length - 1]}`]) { const k = (o.c === 20 ? 't' : 'd') + e; let a = this.drive.get(k); if (!a) this.drive.set(k, a = []); a.push(o); }
+    this.solid = []; // round obstacles the game puts in the way: [centre, radius]
     this.walk = this.net(o => !o.x && o.c >= 2 && o.c <= 15, c => c <= 4 ? 2 : c <= 6 ? 1.25 : c === 12 ? 1.2 : 1);
     this.road = this.net(o => !o.x && o.c <= 8, c => c <= 6 ? 1 : 2.5);
     Object.assign(this, { nx: this.walk.nx, nz: this.walk.nz, adj: this.walk.adj });
@@ -166,7 +167,18 @@ export class World {
     }
     if (!from.has(e) && s !== e) return [];
     const out = [[bx, bz]]; for (let n = e; n !== undefined; n = from.get(n)) out.push([nx[n], nz[n]]);
-    return out.reverse();
+    out.reverse(); if (net === this.walk) for (const [c, r] of this.solid) this.around(out, c.x, c.z, r + .7); return out;
+  }
+  // bends a path around a round obstacle, such as a stall, the shorter way
+  around(p, cx, cz, r) {
+    let a = null, b = null, i0 = 0, i1 = 0;
+    for (let i = 0; i + 1 < p.length; i++) {
+      const ax = p[i][0] - cx, az = p[i][1] - cz, dx = p[i + 1][0] - cx - ax, dz = p[i + 1][1] - cz - az, A = dx * dx + dz * dz, B = ax * dx + az * dz, D = B * B - A * (ax * ax + az * az - r * r); if (!A || D <= 0) continue;
+      const q = Math.sqrt(D), t0 = Math.max(0, (-B - q) / A), t1 = Math.min(1, (-B + q) / A); if (t0 >= t1) continue;
+      if (!a) { a = Math.atan2(az + dz * t0, ax + dx * t0); i0 = i; } b = Math.atan2(az + dz * t1, ax + dx * t1); i1 = i + 1;
+    }
+    if (a === null) return; const d = Math.atan2(Math.sin(b - a), Math.cos(b - a)), n = Math.max(1, Math.ceil(Math.abs(d) / .4)), arc = []; for (let k = 0; k <= n; k++) arc.push([cx + Math.cos(a + d * k / n) * r, cz + Math.sin(a + d * k / n) * r]);
+    p.splice(i0 + 1, i1 - i0 - 1, ...arc);
   }
 
   // ---------- painted ground ----------

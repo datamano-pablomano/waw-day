@@ -1,6 +1,6 @@
 # Waw-Day
 
-A story game in a 3D Warsaw, in the browser. Chapter 1 goes from Warszawa Centralna to a closed milk bar in Powiśle.
+A story game in a 3D Warsaw, in the browser. Chapter 1 goes from Warszawa Centralna to a closed milk bar in Powiśle. Chapter 2 is a chase after a scattered recipe book in the Old Town. You can walk, ride the scooters parked around the city, take the metro, or order a car with the Bober app (key T).
 
 ## Run it
 
@@ -15,6 +15,8 @@ On Vercel, import the repository and choose the "Other" framework preset. Vercel
 - `public/game.js`: player, camera, story flow, menus, minimap
 - `public/world.js`: ground, buildings, river, bridges, trees, route finding
 - `public/actors.js`: people, cars, trams, scooter
+- `public/things.js`: parked scooters, recipe pages, barrel organ
+- `public/transport.js`: metro stations and rides, the Bober car
 - `public/story.js`: objectives, dialogue, letters and credits, in English and Polish
 - `public/data`: the city, made by the scripts in `tools`
 
