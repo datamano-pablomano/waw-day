@@ -1,9 +1,10 @@
 // Hand-made landmarks. They replace the plain blocks from the map data, which stay in place, unseen, for collisions and the minimap.
 import { centralna, palace, tarasy, varso, lim, zlota } from './centre.js';
 import { lixa } from './wola.js';
+import { snowflakeLogo } from './logo.js';
 import { castle, column, houses, mermaid, parasols } from './oldtown.js';
 
-const OFFICE_LOGO = null; // signs for the office at Kasprzaka 4, or null for none
+const OFFICE_LOGO = snowflakeLogo; // signs for the office at Kasprzaka 4, or null for none
 
 const mid = o => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < o.r.length; i += 2) { a = Math.min(a, o.r[i]); c = Math.max(c, o.r[i]); b = Math.min(b, o.r[i + 1]); d = Math.max(d, o.r[i + 1]); } return [(a + c) / 20, (b + d) / 20]; };
 const near = (o, x, z, r) => { const [a, b] = mid(o); return Math.hypot(a - x, b - z) < r; };
