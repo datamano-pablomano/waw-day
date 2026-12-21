@@ -1,0 +1,37 @@
+# Waw-Day
+
+A story game in a 3D Warsaw, in the browser. Chapter 1 goes from Warszawa Centralna to a closed milk bar in Powiśle.
+
+## Run it
+
+It is a static site with no build step. Serve the `public` folder and open it on a computer with a keyboard and mouse:
+
+    python3 -m http.server -d public 8000
+
+On Vercel, import the repository and choose the "Other" framework preset. Vercel serves `public` by itself.
+
+## What is where
+
+- `public/game.js`: player, camera, story flow, menus, minimap
+- `public/world.js`: ground, buildings, river, bridges, trees, route finding
+- `public/actors.js`: people, cars, trams, scooter
+- `public/story.js`: objectives, dialogue, letters and credits, in English and Polish
+- `public/data`: the city, made by the scripts in `tools`
+
+## Rebuild the city data
+
+Needs `pyarrow shapely numpy scipy pillow`. Overture keeps only recent releases, so update the release date in `tools/fetch_overture.py` first.
+
+    mkdir -p work
+    python tools/fetch_overture.py buildings building
+    python tools/fetch_overture.py buildings building_part
+    python tools/fetch_overture.py transportation segment
+    for t in water land_use land infrastructure; do python tools/fetch_overture.py base $t; done
+    python tools/build_city.py
+
+## Sources
+
+- Map and buildings: © OpenStreetMap contributors, ODbL, with Microsoft and Esri Community Maps building data, through Overture Maps Foundation. The files in `public/data` are derived from this database and are available under the ODbL.
+- Terrain: Terrain Tiles (Mapzen, Tilezen), produced using Copernicus data and information funded by the European Union, EU-DEM layers.
+- People: Microsoft Rocketbox, MIT.
+- three.js, MIT. Barlow font, SIL OFL 1.1.

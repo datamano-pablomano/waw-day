@@ -1,0 +1,4 @@
+work/
+node_modules/
+.vercel
+__pycache__/
