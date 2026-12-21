@@ -2,7 +2,7 @@
 import * as THREE from './lib/three.module.min.js';
 import { FBXLoader } from './lib/FBXLoader.js';
 import { clone } from './lib/SkeletonUtils.js';
-import { merge } from './world.js';
+import { merge, X0, Z0, W, D } from './world.js';
 
 const tl = new THREE.TextureLoader();
 const tex = u => { const t = tl.load(u); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
@@ -79,7 +79,7 @@ class Follower {
     const x = a[0] + dx * L * t - dz * off, z = a[1] + dz * L * t + dx * off;
     this.x = this.x === undefined || Math.hypot(x - this.x, z - this.z) > 12 ? x : this.x + (x - this.x) * .25; this.z = this.z === undefined || Math.hypot(z - this.z, x - this.x) > 12 ? z : this.z + (z - this.z) * .25;
     this.y = this.w.height(this.x, this.z, this.y ?? 60); this.trail.unshift([this.x, this.y, this.z]); if (this.trail.length > 700) this.trail.length = 700;
-    return this.x > -2380 && this.x < 2380 && this.z > -2500 && this.z < 2500;
+    return this.x > X0 + 20 && this.x < X0 + W - 20 && this.z > Z0 + 20 && this.z < Z0 + D - 20;
   }
   behind(m) { let d = 0; for (let i = 1; i < this.trail.length; i++) { const a = this.trail[i - 1], b = this.trail[i]; d += Math.hypot(a[0] - b[0], a[2] - b[2]); if (d >= m) return b; } return null; }
 }

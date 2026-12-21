@@ -7,7 +7,7 @@ from shapely import STRtree
 from PIL import Image
 from scipy.ndimage import gaussian_filter, minimum_filter
 LON0,LAT0=21.015,52.2375; KX=111320*math.cos(math.radians(LAT0)); KZ=111250
-X0,X1,Z0,Z1=-2400,2400,-2520,2520
+X0,X1,Z0,Z1=-5280,2400,-2520,2520
 def pr(g): return shapely.transform(g,lambda a: np.stack([(a[:,0]-LON0)*KX, -(a[:,1]-LAT0)*KZ],1))
 B=box(X0,Z0,X1,Z1)
 def load(t):
@@ -181,6 +181,7 @@ rng=np.random.default_rng(1);
 for r in ld:
     if r['class'] in('wood','forest'):
         for p in polys(r['g'].intersection(B)):
+            if p.is_empty: continue
             a,b,c,d=p.bounds
             n=int((c-a)*(d-b)/90); pts=np.c_[rng.uniform(a,c,n),rng.uniform(b,d,n)]
             ok=shapely.contains_xy(p,pts) if n else []

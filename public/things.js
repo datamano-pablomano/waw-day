@@ -11,7 +11,8 @@ export class Scooters {
     const put = (x, z, a) => { const p = { x, y: w.land(x, z), z }; w.collide(p, .5); if (free(p.x, p.z)) this.at.push({ x: p.x, z: p.z, a }); };
     for (const p of first) for (let k = 0, n = this.at.length; k < 24 && this.at.length < n + 2; k++) put(p.x + Math.cos(k * 2.4) * (2.6 + k * .25), p.z + Math.sin(k * 2.4) * (2.6 + k * .25), 1 + k * .1);
     // one stand of one to three in most blocks of 260 metres
-    for (let i = 0; i < 18; i++) for (let j = 0; j < 19; j++) {
+    // the first 18 columns come first and the western ones after them, because saved scooters are known by their number
+    for (const i of [...Array(18).keys(), ...Array.from({ length: 11 }, (_, k) => -1 - k)]) for (let j = 0; j < 19; j++) {
       const s = i * 31 + j * 7; for (let k = 0; k < 6; k++) { const x = -2300 + (i + rnd(s + k)) * 256, z = -2400 + (j + rnd(s + k + 50)) * 254, n = w.node(x, z); if (n < 0) continue; const nx = w.nx[n], nz = w.nz[n]; if (Math.hypot(nx - x, nz - z) > 120 || !free(nx, nz)) continue; const a = rnd(s) * 6.28, c = 1 + Math.floor(rnd(s + 9) * 3); for (let q = 0; q < c; q++) put(nx + Math.cos(a) * (1.4 + q * .75), nz - Math.sin(a) * (1.4 + q * .75), a + (rnd(s + q) - .5) * .2); break; }
     }
     for (const k in saved) if (this.at[k]) Object.assign(this.at[k], { x: saved[k][0], z: saved[k][1], a: saved[k][2], y: saved[k][3], m: true });

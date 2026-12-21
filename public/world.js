@@ -1,7 +1,7 @@
 // The city: terrain, painted ground, buildings, water, bridges, trees, lamps, and the lookups the game needs.
 import * as THREE from './lib/three.module.min.js';
 
-export const X0 = -2400, Z0 = -2520, W = 4800, D = 5040, S = 20;
+export const X0 = -5280, Z0 = -2520, W = 7680, D = 5040, S = 20; // keep in step with tools/build_city.py
 const CH = 240, NX = W / CH, NZ = D / CH;
 const NXV = W / S + 1, NZV = D / S + 1;
 // road classes, in the order the data uses
@@ -278,7 +278,7 @@ export class World {
 
   // ---------- buildings ----------
   buildBuildings() {
-    const big = 480, sets = new Map();
+    const big = 480, sets = new Map(); this.blocks = [];
     const town = ['#d9a760', '#c98a63', '#8fa07a', '#e0c890', '#c77a5c', '#d8b8a0', '#a9b0a0', '#e2b56f', '#b9695a', '#cfc0a0'], warm = ['#d9c9a8', '#cdb894', '#c9b9a4', '#d6c2a0', '#bfa988', '#cbb0a0', '#c7c0b2', '#b9a58c', '#dccfb8', '#c4a184'], pale = ['#c9c5bb', '#d3cec2', '#bdb8ae', '#cfc4b0', '#c2c4c4'], glass = ['#8fa3ad', '#7f929c', '#9aa8ac', '#6f838e'];
     const C = new THREE.Color(), R = new THREE.Color();
     this.buildings.forEach((o, bi) => {
@@ -327,7 +327,7 @@ export class World {
     for (const s of sets.values()) {
       const g = new THREE.BufferGeometry(); g.setIndex(s.i);
       for (const [n, a, q] of [['position', s.p, 3], ['normal', s.n, 3], ['color', s.c, 3], ['uv', s.u, 2], ['aT', s.t, 3]]) g.setAttribute(n, new THREE.Float32BufferAttribute(a, q));
-      const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; this.group.add(m);
+      const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; this.group.add(m); this.blocks.push(m);
     }
   }
   facade() {
@@ -382,7 +382,7 @@ export class World {
     m.rotation.x = -Math.PI / 2; m.position.y = -.2; this.group.add(m);
     // land beyond the edge of the data, so that the city does not end in the river
     const far = new THREE.MeshStandardMaterial({ color: '#7d8168', roughness: 1 });
-    for (const [x, z, w, d] of [[-7400, 0, 10000, 22000], [7400, 0, 10000, 22000]]) { const f = new THREE.Mesh(new THREE.PlaneGeometry(w, d), far); f.rotation.x = -Math.PI / 2; f.position.set(x, x < 0 ? 24 : 5, z); this.group.add(f); }
+    for (const [x, z, w, d] of [[X0 - 5000, 0, 10000, 22000], [7400, 0, 10000, 22000]]) { const f = new THREE.Mesh(new THREE.PlaneGeometry(w, d), far); f.rotation.x = -Math.PI / 2; f.position.set(x, x < 0 ? 24 : 5, z); this.group.add(f); }
   }
   buildBridges() {
     const p = [], n = [], c = [], quad = (a, b, d, e, nn, col) => { for (const q of [a, b, d, a, d, e]) { p.push(...q); n.push(...nn); c.push(...col); } };
@@ -463,7 +463,12 @@ export class World {
       this.group.add(g); this.pl.set(k, { lv, g });
     }
   }
-  tick(t, x, z, range) { this.uniforms.time.value = t; this.waves.offset.set(t * .006, t * .004); if (!this.detail(x, z)) this.grow(x, z, range); }
+  // blocks and ground that the haze hides anyway are not drawn
+  cull(x, z, far) {
+    if (Math.hypot(x - (this.cx ?? 1e9), z - (this.cz ?? 1e9)) < 40 && far === this.cf) return; Object.assign(this, { cx: x, cz: z, cf: far });
+    for (const m of [...this.blocks, ...this.tiles]) { if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); const b = m.geometry.boundingSphere; m.visible = Math.hypot(b.center.x - x, b.center.z - z) - b.radius < far; }
+  }
+  tick(t, x, z, range) { this.cull(x, z, range < 600 ? 2800 : range < 1200 ? 3600 : 5200); this.uniforms.time.value = t; this.waves.offset.set(t * .006, t * .004); if (!this.detail(x, z)) this.grow(x, z, range); }
 }
 
 const NOISE = `
