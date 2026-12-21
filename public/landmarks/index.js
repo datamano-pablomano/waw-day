@@ -1,0 +1,55 @@
+// Hand-made landmarks. They replace the plain blocks from the map data, which stay in place, unseen, for collisions and the minimap.
+import { centralna, palace, tarasy, varso, lim, zlota } from './centre.js';
+import { lixa } from './wola.js';
+import { snowflakeLogo } from './logo.js';
+import { castle, column, houses, mermaid, parasols } from './oldtown.js';
+
+const OFFICE_LOGO = snowflakeLogo; // signs for the office at Kasprzaka 4, or null for none
+
+const mid = o => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < o.r.length; i += 2) { a = Math.min(a, o.r[i]); c = Math.max(c, o.r[i]); b = Math.min(b, o.r[i + 1]); d = Math.max(d, o.r[i + 1]); } return [(a + c) / 20, (b + d) / 20]; };
+const near = (o, x, z, r) => { const [a, b] = mid(o); return Math.hypot(a - x, b - z) < r; };
+// map blocks that a landmark replaces: name: [one of its blocks as x, z, height; how far the others can be; which of them].
+// The blocks of one building share a number in the data. It changes when the data is rebuilt, so it is looked up here by place.
+const REPLACED = {
+  centralna: [-808, 967, 15, 90], palace: [-601, 638, 139, 170], varso: [-1008, 966, 205, 60, o => o.h > 13], lim: [-694, 1091, 140, 90], zlota: [-868, 705, 180, 40], castle: [-22.8, -1140.6, 12, 110], tarasy: [-770, 814, 105, 130], lixa: [-2637, 824, 20.8, 10],
+};
+
+// small things are not drawn from further away than this
+const SMALL = { parasols: 420, mermaid: 420, column: 1200 };
+const COLUMN = [-112, -1085], MARKET = [-196, -1364];
+// a block that is only there to be walked round
+const solid = (world, [x, z], r, h) => ({ r: [[-r, -r], [r, -r], [r, r], [-r, r]].flatMap(([a, b]) => [Math.round((x + a) * 10), Math.round((z + b) * 10)]), h, y: world.land(x, z), g: -1, hide: -1 });
+
+// before the city is built: marks the blocks that a landmark replaces
+export function prepareLandmarks(world) {
+  for (const [name, [x, z, h, r, ok]] of Object.entries(REPLACED)) {
+    let one = null, bd = 6; for (const o of world.buildings) if (Math.abs(o.h - h) < .6) { const m = mid(o), d = Math.hypot(m[0] - x, m[1] - z); if (d < bd) { bd = d; one = o; } } if (!one) { console.warn('landmark not in the map data:', name); continue; }
+    for (const o of world.buildings) if (o.g === one.g && near(o, x, z, r) && (!ok || ok(o))) o.hide = name;
+  }
+  // four café gardens and a kiosk stand in the market square as if they were houses
+  const cafe = o => near(o, ...MARKET, 34) && !o.hide; world.cafes = world.buildings.filter(cafe); world.buildings = world.buildings.filter(o => !cafe(o));
+  // the houses whose front is on the square
+  world.fronts = world.buildings.filter(o => near(o, ...MARKET, 76) && !o.m && o.h > 8.5 && o.h < 21 && faces(o, world.buildings)); for (const o of world.fronts) o.hide = 'market';
+  world.buildings.push(solid(world, COLUMN, 2.8, 20), solid(world, MARKET, .95, 5));
+}
+// true if nothing stands between the middle of the house and the middle of the square
+function faces(o, all) {
+  const [x, z] = mid(o), D = Math.hypot(x - MARKET[0], z - MARKET[1]);
+  // corner houses do not see the middle, so each house tries five points of the square
+  const close = all.filter(p => p !== o && near(p, ...MARKET, 110)), clear = (X, Z) => { for (let t = 0; t < 1; t += .04) { const q = [x + (X - x) * t, z + (Z - z) * t]; if (close.some(p => inRing(p.r, q[0], q[1]))) return false; } return true; };
+  return D > 30 && [[0, 0], [22, 4], [-22, -4], [4, -22], [-4, 22]].some(([a, b]) => clear(MARKET[0] + a, MARKET[1] + b));
+}
+export function buildLandmarks(world) {
+  const find = (name, x, z, h) => { let b = null, bd = 12; for (const o of world.buildings) if (o.hide === name && Math.abs(o.h - h) < .6) { const m = mid(o), d = Math.hypot(m[0] - x, m[1] - z); if (d < bd) { bd = d; b = o; } } if (!b) throw new Error(`${name} has no block at ${x}, ${z}`); return b; };
+  const out = {}; world.props = [];
+  for (const [name, make] of Object.entries({ centralna, palace, varso, lim, zlota, lixa: (w, find) => lixa(w, find, OFFICE_LOGO && OFFICE_LOGO()), tarasy: w => { const all = w.buildings.filter(o => o.hide === 'tarasy'), dome = o => !o.m && (o.h === 35 || o.h === 22) && o.r.length === 28; return tarasy(w, all.filter(dome), all.filter(o => !dome(o) && o.h > 3.5)); }, castle, column: w => column(w, COLUMN), houses: w => houses(w, w.fronts, MARKET), mermaid: w => mermaid(w, MARKET), parasols: w => parasols(w, tables(w)) })) {
+    if (REPLACED[name] && !world.buildings.some(o => o.hide === name)) continue;
+    const k = make(world, find); out[name] = k.tris; if (SMALL[name]) world.props.push([k.group, SMALL[name], ...MARKET]);
+  }
+  return out;
+}
+function tables(world) { // rows of parasols where the café gardens are, clear of the walking lanes
+  const out = []; for (const o of world.cafes) { const [x, z] = mid(o); if (o.h < 5) continue; for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) { const u = x + (i - j) * 2.9, v = z + (i + j) * 2.9; if (Math.hypot(u - MARKET[0], v - MARKET[1]) > 7 && inRing(o.r, u, v)) out.push([u, v]); } } return out;
+}
+function inRing(r, x, z) { x *= 10; z *= 10; let c = false; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) if ((r[i + 1] > z) !== (r[j + 1] > z) && x < (r[j] - r[i]) * (z - r[i + 1]) / (r[j + 1] - r[i + 1]) + r[i]) c = !c; return c; }
+export function tickLandmarks(world, x, z) { for (const [g, far, a, b] of world.props) g.visible = Math.hypot(a - x, b - z) < far; }

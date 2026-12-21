@@ -93,15 +93,6 @@ function stall() {
   for (let i = 0; i < 15; i++) { const low = i >= 9, bx = low ? -1.05 + (i - 9) * .42 : -1.12 + i * .28, by = low ? .38 : .86, bz = low ? 1.62 : .78 + (i % 2) * .26; const pot = new THREE.Mesh(new THREE.CylinderGeometry(.11, .085, .24, 10), std(['#8f9a9e', '#6d7f73', '#a8552f'][i % 3], .5)); pot.position.set(bx, by + .12, bz); const st = new THREE.Mesh(stems, leafM); st.position.set(bx, by + .4, bz); g.add(pot, st); pot.castShadow = st.castShadow = true; const m = new THREE.InstancedMesh(bloom, std(cols[i % 6], .7), 13), M = new THREE.Matrix4(); for (let k = 0; k < 13; k++) { const a = k * 2.4, q = Math.sqrt(k / 13) * .17; m.setMatrixAt(k, M.setPosition(bx + Math.cos(a) * q, by + .6 - q * q * 1.8, bz + Math.sin(a) * q)); } g.add(m); }
   halina = new Person(src.f005); halina.root.position.set(.55, 0, .1); g.add(halina.root); g.updateMatrixWorld(true); place.halina = g.localToWorld(new THREE.Vector3(.2, 0, 2.7)); place.halinaAt = halina.root.getWorldPosition(new THREE.Vector3()); place.solid = [[g.localToWorld(new THREE.Vector3(-.7, 0, 1.1)), .85], [g.localToWorld(new THREE.Vector3(.7, 0, 1.1)), .85]];
 }
-// stand-in for Sigismund's Column: replace this function when the detailed model lands
-function columnStandIn() {
-  const [cx, cz] = S.PLACES.column, cy = world.height(cx, cz), g = new THREE.Group(), stone = std('#a9a196', .7), red = std('#8d6a62', .5), bronze = std('#4f6b5a', .45, { metalness: .5 }), gold = std('#c9a24a', .3, { metalness: .8 }); g.position.set(cx, cy, cz); world.group.add(g);
-  const cyl = (r1, r2, h, y, m, n = 24) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, n), m); c.position.y = y + h / 2; c.castShadow = c.receiveShadow = true; g.add(c); return c; };
-  cyl(3.6, 3.8, .25, 0, stone, 4); cyl(3, 3.1, .25, .25, stone, 4); cyl(2.3, 2.5, .3, .5, stone, 4); box(2.5, 4.6, 2.5, 0, 3.1, 0, stone, g); box(2.9, .35, 2.9, 0, 5.5, 0, stone, g); cyl(.95, 1.05, .5, 5.7, stone); cyl(.68, .8, 8.5, 6.2, red); cyl(1.05, .72, .8, 14.7, stone); box(2, .3, 2, 0, 15.65, 0, stone, g); cyl(.6, .8, .9, 15.8, stone);
-  // the king: a cloak, a head, a sabre and the cross
-  cyl(.3, .62, 1.7, 16.7, bronze, 12); const h = new THREE.Mesh(new THREE.SphereGeometry(.2, 14, 10), bronze); h.position.y = 18.65; g.add(h); cyl(.23, .19, .14, 18.8, gold, 8); box(.1, 3.1, .1, .62, 18.2, .1, gold, g); box(.75, .1, .1, .62, 19.2, .1, gold, g); const arm = box(.7, .15, .16, .35, 18.1, .05, bronze, g); arm.rotation.z = -.2; const sab = box(.06, 1.1, .08, -.5, 17.5, .15, gold, g); sab.rotation.z = -.5;
-  place.solid.push([new THREE.Vector3(cx, cy, cz), 3.5]);
-}
 function oldTown() {
   const [cx, cz] = S.PLACES.column, gold = std('#c9a24a', .3, { metalness: .8 });
   // Mr Kazimierz and his barrel organ
@@ -369,7 +360,7 @@ async function boot() {
     scooter = makeScooter(); scooter.visible = false; scene.add(scooter); me = new Person(src.m013); scene.add(me.root); barFront(); stall(); buildRoom();
     const [sx, sz] = openSpot(S.PLACES.start, 2); place.start = V(sx, world.height(sx, sz), sz); const r = world.route(sx, sz, place.halina.x, place.halina.z), q = r[Math.min(6, r.length - 1)] || [sx + 1, sz]; place.startYaw = Math.atan2(q[0] - sx, q[1] - sz); G.face = G.yaw = place.startYaw;
     pin = new THREE.Sprite(new THREE.SpriteMaterial({ depthTest: false, fog: false, toneMapped: false, map: canvasTex(128, 160, g => { g.fillStyle = '#fff'; g.beginPath(); g.arc(64, 62, 54, .7, Math.PI - .7, true); g.lineTo(64, 154); g.closePath(); g.fill(); g.fillStyle = '#d42027'; g.beginPath(); g.arc(64, 62, 45, .72, Math.PI - .72, true); g.lineTo(64, 140); g.closePath(); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(64, 60, 17, 0, 7); g.fill(); }) })); pin.renderOrder = 9; pin.visible = false; scene.add(pin);
-    columnStandIn(); oldTown(); scooters = new Scooters(world, scooter, [place.start, place.halina, place.bar, place.kazimierz], store.get('scoot', {})); pages = new Pages(world, S.PLACES.market, S.PAGES, store.get('pages', [])); organ = new Organ(); organ.on = !!sound;
+    oldTown(); scooters = new Scooters(world, scooter, [place.start, place.halina, place.bar, place.kazimierz], store.get('scoot', {})); pages = new Pages(world, S.PLACES.market, S.PAGES, store.get('pages', [])); organ = new Organ(); organ.on = !!sound;
     metro = new Metro(world, S.LINES, S.STATIONS, openSpot, canvasTex, place.solid); world.solid = place.solid; train = new Train(scene, [src.f001, src.m002, src.f005, src.m024], Person, canvasTex);
     traffic = new Traffic(world, world.group, [14, 30, 44][quality]); ride = new Ride(world, traffic, S.RIDE, canvasTex); crowd = new Crowd(world, world.group, [src.f001, src.m002, src.m024, src.f005], [6, 14, 20][quality]); leave(place.start); bar(1);
     G.mode = 'title'; show('load', false); show('title'); menu('main'); $('nav').firstChild.focus({ preventScroll: true }); loop();

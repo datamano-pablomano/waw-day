@@ -14,6 +14,7 @@ On Vercel, import the repository and choose the "Other" framework preset. Vercel
 
 - `public/game.js`: player, camera, story flow, menus, minimap
 - `public/world.js`: ground, buildings, river, bridges, trees, route finding
+- `public/landmarks`: hand-made models. `kit.js` has the building blocks (walls with windows, cornices, columns, roofs), `centre.js`, `oldtown.js` and `wola.js` the landmarks, `index.js` says which map blocks each one replaces
 - `public/actors.js`: people, cars, trams, scooter
 - `public/things.js`: parked scooters, recipe pages, barrel organ
 - `public/transport.js`: metro stations and rides, the Bober car
@@ -41,3 +42,4 @@ The map covers 7.7 by 5 km, from the west end of Kasprzaka to Praga. To change t
 - Terrain: Terrain Tiles (Mapzen, Tilezen), produced using Copernicus data and information funded by the European Union, EU-DEM layers.
 - People: Microsoft Rocketbox, MIT.
 - three.js, MIT. fflate, MIT. Barlow font, SIL OFL 1.1 (in `public/fonts`).
+- Landmark models: made for this project in code, by eye from photographs; no photographs or third-party models are included. The Snowflake logo outline is from Simple Icons, CC0; the logo is a trademark of Snowflake Inc.
