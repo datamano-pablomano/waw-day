@@ -5,9 +5,33 @@
 <title>Waw-Day</title>
 <meta name="claude:search" content="A browser game set in a 3D Warsaw built from open map data. The player walks and rides a scooter from Warszawa Centralna to a closed milk bar in Powiśle, then chases the pages of a recipe book through the Old Town. Scooters stand around the city to ride and leave anywhere, the metro runs between real stations, and a phone orders a car. There are objectives, a minimap and conversations. Late afternoon light, blue street-sign interface, English and Polish.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap">
+<meta name="description" content="Take over your grandparents’ milk bar in a 3D Warsaw. Walk, ride a scooter, take the metro or order a Bober. Free, in your browser.">
+<meta name="theme-color" content="#0a2b5e">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="./icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<link rel="canonical" href="https://waw-day.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Waw-Day: a story game in a 3D Warsaw">
+<meta property="og:description" content="Take over your grandparents’ milk bar in a 3D Warsaw. Walk, ride a scooter, take the metro or order a Bober. Free, in your browser.">
+<meta property="og:url" content="https://waw-day.vercel.app/">
+<meta property="og:image" content="https://waw-day.vercel.app/icons/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Palace of Culture and the towers around it in the game, in late afternoon light">
+<meta name="twitter:card" content="summary_large_image">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <style>
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url(./fonts/barlow-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Barlow;font-style:normal;font-weight:600;font-display:swap;src:url(./fonts/barlow-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Barlow;font-style:normal;font-weight:700;font-display:swap;src:url(./fonts/barlow-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Barlow;font-style:italic;font-weight:600;font-display:swap;src:url(./fonts/barlow-latin-ext-600-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Barlow;font-style:italic;font-weight:700;font-display:swap;src:url(./fonts/barlow-latin-ext-700-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url(./fonts/barlow-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Barlow;font-style:normal;font-weight:600;font-display:swap;src:url(./fonts/barlow-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Barlow;font-style:normal;font-weight:700;font-display:swap;src:url(./fonts/barlow-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Barlow;font-style:italic;font-weight:600;font-display:swap;src:url(./fonts/barlow-latin-600-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Barlow;font-style:italic;font-weight:700;font-display:swap;src:url(./fonts/barlow-latin-700-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:dark;--blue:#0f3f86;--deep:#0a2b5e;--red:#d42027;--paper:#fbf6e6}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#0a2b5e;color:#fff;font:500 17px/1.45 Barlow,"Segoe UI",sans-serif}
@@ -30,6 +54,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffd34d;outline-offset:2p
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.row span{width:130px}.row button{padding:4px 15px;border-radius:6px;background:#ffffff1f}.row .sel{background:#fff;color:var(--deep)}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 20px;margin:12px 0 0}dt{font-weight:600}dd{margin:0}.cr{font-size:15.5px}a{color:#ffdf7a}
 kbd{font:600 15px Barlow,sans-serif;background:#fff;color:var(--deep);border-radius:5px;padding:2px 9px}
+#osm{margin:16px 0 0;font-size:14px;text-shadow:0 1px 3px #000a}#lT{max-width:34ch;text-align:center}
 #hud{pointer-events:none}
 #obj{position:absolute;top:22px;right:22px;max-width:340px;background:var(--blue);border:2px solid #fff;border-radius:8px;overflow:hidden}
 #oT{font-size:21px;font-weight:700;line-height:1.15;padding:11px 16px 3px}#oM{padding:0 16px 11px;font-size:16px;opacity:.92}
@@ -62,7 +87,7 @@ kbd{font:600 15px Barlow,sans-serif;background:#fff;color:var(--deep);border-rad
 </head>
 <body>
 <canvas id="view" aria-label="3D Warsaw"></canvas>
-<section id="title" class="lay"><div class="sign"><b>Waw-Day</b><span>Warszawa</span></div><div id="menu"><nav id="nav"></nav><div id="pane"></div></div></section>
+<section id="title" class="lay"><div class="sign"><b>Waw-Day</b><span>Warszawa</span></div><div id="menu"><nav id="nav"></nav><div id="pane"></div></div><p id="osm">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, <a href="https://overturemaps.org/" target="_blank" rel="noopener">Overture Maps Foundation</a></p></section>
 <section id="film" class="lay"><div id="fT"><div class="sign"><b>Warszawa</b><span>16:20</span></div></div><div id="fS"><kbd>Space</kbd> <span data-t="skip"></span></div></section>
 <section id="hud" class="lay">
   <div id="obj"><div id="oT"></div><div id="oM"></div></div>
@@ -80,7 +105,7 @@ kbd{font:600 15px Barlow,sans-serif;background:#fff;color:var(--deep);border-rad
 <section id="metro" class="lay mid"><div id="mB"><h2 id="mT"></h2><div id="mL"></div><button id="mC" class="go" data-t="close"></button></div></section>
 <section id="phone" class="lay"><div id="dev"><div id="scr"></div><button id="hC" data-t="close"></button></div></section>
 <section id="black" class="lay"></section>
-<section id="load" class="lay on"><div class="sign"><b>Waw-Day</b><span>Warszawa</span></div><div id="track"><div id="bar"></div></div><div id="lT" data-t="loading"></div></section>
+<section id="load" class="lay on"><div class="sign"><b>Waw-Day</b><span>Warszawa</span></div><div id="track"><div id="bar"></div></div><div id="lT" data-t="loading"></div><button id="lB" class="go" data-t="anyway" hidden></button></section>
 <script type="module" src="./game.js"></script>
 <script>
 // Vercel Web Analytics. Only on vercel.app: add your own domain here if the game gets one.

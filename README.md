@@ -20,6 +20,8 @@ On Vercel, import the repository and choose the "Other" framework preset. Vercel
 - `public/story.js`: objectives, dialogue, letters and credits, in English and Polish
 - `public/data`: the city, made by the scripts in `tools`
 
+The icon, link preview and analytics addresses in `public/index.html` point to waw-day.vercel.app. Change them if the game gets its own domain.
+
 ## Rebuild the city data
 
 Needs `pyarrow shapely numpy scipy pillow`. Overture keeps only recent releases, so update the release date in `tools/fetch_overture.py` first.
@@ -38,4 +40,4 @@ The map covers 7.7 by 5 km, from the west end of Kasprzaka to Praga. To change t
 - Map and buildings: © OpenStreetMap contributors, ODbL, with Microsoft and Esri Community Maps building data, through Overture Maps Foundation. The files in `public/data` are derived from this database and are available under the ODbL.
 - Terrain: Terrain Tiles (Mapzen, Tilezen), produced using Copernicus data and information funded by the European Union, EU-DEM layers.
 - People: Microsoft Rocketbox, MIT.
-- three.js, MIT. Barlow font, SIL OFL 1.1.
+- three.js, MIT. fflate, MIT. Barlow font, SIL OFL 1.1 (in `public/fonts`).
