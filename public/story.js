@@ -1,32 +1,32 @@
 // Chapter 1 as data. Every text is [English, Polish].
 export const T = {
   story: ['Story', 'Fabuła'], cont: ['Continue', 'Kontynuuj'], options: ['Options', 'Opcje'], controls: ['Controls', 'Sterowanie'], credits: ['Credits', 'Twórcy'], back: ['Back', 'Wróć'], resume: ['Resume', 'Wróć do gry'], menu: ['Main menu', 'Menu główne'], paused: ['Paused', 'Pauza'],
-  storyD: ['Your grandfather has left you a closed milk bar in Powiśle. Chapter 1 takes you there from Warszawa Centralna.', 'Dziadek zostawił ci zamknięty bar mleczny na Powiślu. Rozdział 1 prowadzi tam z Warszawy Centralnej.'],
+  storyD: ['Your grandparents, one from Radom and one from Opoczno, have handed you their closed milk bar in Powiśle. Chapter 1 takes you there from Warszawa Centralna.', 'Dziadek z Radomia i babcia z Opoczna oddają ci swój zamknięty bar mleczny na Powiślu. Rozdział 1 prowadzi tam z Warszawy Centralnej.'],
   contD: ['Go on from your last objective.', 'Wróć do ostatniego zadania.'],
   skip: ['Skip', 'Pomiń'], loading: ['Building Warsaw', 'Budujemy Warszawę'], lang: ['Language', 'Język'], quality: ['Graphics', 'Grafika'], low: ['Low', 'Niska'], mid: ['Medium', 'Średnia'], high: ['High', 'Wysoka'], sens: ['Mouse speed', 'Szybkość myszy'],
   close: ['Close', 'Zamknij'], walk: ['Walk', 'Idź'], run: ['Run', 'Biegnij'], look: ['Look around', 'Rozejrzyj się'], use: ['Talk, read, use', 'Rozmawiaj, czytaj, użyj'], ride: ['Get on or off the scooter', 'Wsiądź na hulajnogę lub zsiądź'], jump: ['Jump', 'Skok'], pause: ['Pause', 'Pauza'],
   hWalk: ['Walk with W A S D. The mouse looks around.', 'Chodzisz klawiszami W A S D. Myszą się rozglądasz.'], hRun: ['Hold Shift to run.', 'Przytrzymaj Shift, żeby biec.'], hScoot: ['Press F for your scooter. Press it again to get off.', 'Naciśnij F, żeby wsiąść na hulajnogę. Naciśnij jeszcze raz, żeby zsiąść.'],
   chapter: ['Chapter 1', 'Rozdział 1'], chapterT: ['The keys to the bar', 'Klucze do baru'], done: ['Chapter 1 complete', 'Koniec rozdziału 1'],
-  doneD: ['The lights are on, but the recipe book is gone. Chapter 2 will lead to the Old Town. Until then, the city is yours to explore.', 'Światło już się pali, ale zniknął zeszyt z przepisami. Rozdział 2 zaprowadzi cię na Stare Miasto. Do tego czasu możesz zwiedzać miasto.'],
+  doneD: ['The lights are on, but the recipe book is gone, both the Radom half and the Opoczno half. Chapter 2 will lead to the Old Town. Until then, the city is yours to explore.', 'Światło już się pali, ale zniknął zeszyt z przepisami, i radomska połowa, i opoczyńska. Rozdział 2 zaprowadzi cię na Stare Miasto. Do tego czasu możesz zwiedzać miasto.'],
   roam: ['Explore the city', 'Zwiedzaj miasto'], tripped: ['The fuse blows. Read the note and start again.', 'Wybiło korki. Przeczytaj kartkę i zacznij od nowa.'], pc: ['This version needs a keyboard and a mouse.', 'Ta wersja wymaga klawiatury i myszy.'], error: ['The city could not be loaded. Reload the page to try again.', 'Nie udało się wczytać miasta. Odśwież stronę, aby spróbować ponownie.'],
 };
 export const PLACES = { start: [-705, 905], halina: [392, 520], bar: [654, -45] };
 
 export const LETTER = [
   ['A letter from Grandpa Staszek', 'List od dziadka Staszka'],
-  ['My dear,\n\nIf you are reading this, you got off at the right station. The bar in Powiśle has been closed since spring, and it does not like that.\n\nMrs Halina has the keys. She sells flowers near Nowy Świat and knows everything, so be polite and buy something.\n\nDo not look for me. I am at the sanatorium in Ciechocinek and I am winning at bridge.\n\nGrandpa Staszek',
-    'Kochanie,\n\nskoro to czytasz, to wysiadłeś albo wysiadłaś na dobrej stacji. Bar na Powiślu jest zamknięty od wiosny i bardzo mu się to nie podoba.\n\nKlucze ma pani Halina. Sprzedaje kwiaty przy Nowym Świecie i wie wszystko, więc bądź uprzejmie i coś kup.\n\nNie szukaj mnie. Jestem w sanatorium w Ciechocinku i wygrywam w brydża.\n\nDziadek Staszek'],
+  ['My dear,\n\nI am from Radom and your grandmother is from Opoczno. We met at a dance in Przysucha, because it was halfway. When your parents moved to Warsaw, we came after them and opened a milk bar, so that somebody would feed them.\n\nNow it is yours. Mrs Halina has the keys. She sells flowers near Nowy Świat and knows everything, so be polite.\n\nDo not look for us. We are at the sanatorium in Ciechocinek, and Hela is winning at bridge.\n\nGrandpa Staszek',
+    'Kochanie,\n\nja jestem z Radomia, a babcia z Opoczna. Poznaliśmy się na zabawie w Przysusze, bo to w połowie drogi. Kiedy twoi rodzice przenieśli się do Warszawy, pojechaliśmy za nimi i otworzyliśmy bar mleczny, żeby ktoś ich karmił.\n\nTeraz jest twój. Klucze ma pani Halina. Sprzedaje kwiaty przy Nowym Świecie i wie wszystko, więc bądź uprzejmie.\n\nNie szukaj nas. Jesteśmy w sanatorium w Ciechocinku i Hela wygrywa w brydża.\n\nDziadek Staszek'],
 ];
 export const NOTE = [
   ['The note on the counter', 'Kartka na ladzie'],
-  ['The wiring is older than I am. Switch it on in the right order or it all goes dark:\n\n1. The fridge first, because milk does not wait.\n2. Then the stove.\n3. Then the lights inside.\n4. The neon last. It likes to make an entrance.\n\nS.',
-    'Instalacja jest starsza ode mnie. Włączaj po kolei, bo inaczej wszystko zgaśnie:\n\n1. Najpierw lodówka, bo mleko nie czeka.\n2. Potem kuchenka.\n3. Potem światło na sali.\n4. Neon na końcu. Lubi mieć wejście.\n\nS.'],
+  ['Staszek did the wiring himself, the Radom way, so nobody else understands it. Switch it on in this order:\n\n1. The fridge first, because milk does not wait.\n2. Then the stove.\n3. Then the lights inside.\n4. The neon last. It likes to make an entrance.\n\nThe striped tablecloths are from my mother in Opoczno. Do not put hot pots on them.\n\nGrandma Hela',
+    'Staszek sam kładł instalację, po radomsku, więc nikt inny jej nie rozumie. Włączaj w tej kolejności:\n\n1. Najpierw lodówka, bo mleko nie czeka.\n2. Potem kuchenka.\n3. Potem światło na sali.\n4. Neon na końcu. Lubi mieć wejście.\n\nObrusy w pasy są od mojej mamy z Opoczna. Nie stawiaj na nich gorących garnków.\n\nBabcia Hela'],
 ];
 export const SWITCHES = [['Neon', 'Neon'], ['Stove', 'Kuchenka'], ['Fridge', 'Lodówka'], ['Lights', 'Światło']], ORDER = [2, 1, 3, 0];
 
 export const HALINA = [
-  ['Mrs Halina', ['You have Staszek’s nose. You must be here for the keys.', 'Nos po Staszku. Pewnie po klucze?']],
-  ['Mrs Halina', ['Five people have asked me when the bar opens. Three of them today.', 'Pięć osób pytało mnie, kiedy otwieracie. Trzy dzisiaj.']],
+  ['Mrs Halina', ['Staszek’s nose and Hela’s stubborn look. You must be here for the keys.', 'Nos po Staszku, upór po Heli. Pewnie po klucze?']],
+  ['Mrs Halina', ['Those two argued about soup for forty years. Radom or Opoczno. The whole street took sides.', 'Czterdzieści lat kłócili się o zupę. Radomska czy opoczyńska. Cała ulica była podzielona.']],
   ['Mrs Halina', ['Here. The big one is for the door, the small one is for show.', 'Proszę. Duży jest do drzwi, mały dla ozdoby.']],
   ['Mrs Halina', ['Go down the slope towards the river. And eat something, you look like a tourist.', 'Idź w dół skarpy, w stronę Wisły. I zjedz coś, wyglądasz jak turysta.']],
 ];
