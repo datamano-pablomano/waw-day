@@ -21,15 +21,16 @@ export const T = {
 export const RIDE = 'Bober'; // the name of the ride app, on the phone and on the car
 export const LINES = [
   { id: 'M1', col: '#1d5fb8', stops: ['politechnika', 'centrum', 'swietokrzyska', 'ratusz', 'gdanski'] },
-  { id: 'M2', col: '#d42027', stops: ['daszynskiego', 'onz', 'swietokrzyska', 'nowyswiat', 'kopernik', 'stadion', 'wilenski'] },
+  { id: 'M2', col: '#d42027', stops: ['janusza', 'mlynow', 'plocka', 'daszynskiego', 'onz', 'swietokrzyska', 'nowyswiat', 'kopernik', 'stadion', 'wilenski'] },
 ];
 export const STATIONS = [
   ['politechnika', 'Politechnika', 21, 2096], ['centrum', 'Centrum', -328, 722], ['swietokrzyska', 'Świętokrzyska', -484, 268], ['ratusz', 'Ratusz Arsenał', -962, -858], ['gdanski', 'Dworzec Gdański', -1419, -2287],
+  ['janusza', 'Księcia Janusza', -4814, -187], ['mlynow', 'Młynów', -3742, -18], ['plocka', 'Płocka', -3314, 561],
   ['daszynskiego', 'Rondo Daszyńskiego', -2189, 825], ['onz', 'Rondo ONZ', -1152, 492], ['nowyswiat', 'Nowy Świat-Uniwersytet', 124, 76], ['kopernik', 'Centrum Nauki Kopernik', 1144, -269], ['stadion', 'Stadion Narodowy', 1898, -1038], ['wilenski', 'Dworzec Wileński', 1418, -1811],
 ];
 export const RIDES = [ // where the app can take you, besides the current objective
   ['Warszawa Centralna', 'Warszawa Centralna', -705, 905], ['Milk bar, Powiśle', 'Bar mleczny, Powiśle', 806, -22], ['Castle Square', 'Plac Zamkowy', -40, -1080], ['Palace of Culture', 'Pałac Kultury i Nauki', -500, 640],
-  ['University Library', 'Biblioteka Uniwersytecka', 685, -574], ['Dworzec Wileński', 'Dworzec Wileński', 1418, -1811], ['National Stadium', 'Stadion Narodowy', 1800, -500],
+  ['University Library', 'Biblioteka Uniwersytecka', 685, -574], ['Dworzec Wileński', 'Dworzec Wileński', 1418, -1811], ['National Stadium', 'Stadion Narodowy', 1800, -500], ['Kasprzaka, Wola', 'Kasprzaka, Wola', -2900, 1010],
 ];
 export const DRIVERS = [['Marek', 'WA 4471K'], ['Ola', 'WX 8820C'], ['Tomek', 'WE 3096P'], ['Beata', 'WI 5512R']];
 export const PLACES = { start: [-705, 905], halina: [392, 520], bar: [654, -45], square: [-88, -1118], market: [-192, -1367], column: [-112, -1085] };

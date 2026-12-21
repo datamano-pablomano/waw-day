@@ -1,5 +1,5 @@
 import * as THREE from './lib/three.module.min.js';
-import { World, merge, X0, Z0 } from './world.js';
+import { World, merge, X0, Z0, W, D } from './world.js';
 import { loadPerson, Person, Traffic, Crowd, makeScooter } from './actors.js';
 import { Scooters, Pages, Organ } from './things.js';
 import { Metro, Train, Ride } from './transport.js';
@@ -269,7 +269,7 @@ function movePlayer(dt) {
   for (let i = 0; i < n; i++) {
     G.pos.x += Math.sin(G.face) * G.v * dt / n; G.pos.z += Math.cos(G.face) * G.v * dt / n;
     if (G.in) { G.pos.x = Math.max(-4.7, Math.min(4.6, G.pos.x)); G.pos.z = Math.max(-3.1, Math.min(3.6, G.pos.z)); for (const [a, b, c, d] of place.solidRoom) if (G.pos.x > a - .28 && G.pos.x < c + .28 && G.pos.z > b - .28 && G.pos.z < d + .28) { const q = [G.pos.x - a + .28, c + .28 - G.pos.x, G.pos.z - b + .28, d + .28 - G.pos.z], m = q.indexOf(Math.min(...q)); if (m === 0) G.pos.x = a - .28; if (m === 1) G.pos.x = c + .28; if (m === 2) G.pos.z = b - .28; if (m === 3) G.pos.z = d + .28; } }
-    else { world.collide(G.pos, .38); for (const [c, q] of place.solid) { const dx = G.pos.x - c.x, dz = G.pos.z - c.z, l = Math.hypot(dx, dz); if (l < q && l > 0) { G.pos.x = c.x + dx / l * q; G.pos.z = c.z + dz / l * q; } } if (world.land(G.pos.x, G.pos.z) < -.6 && world.height(G.pos.x, G.pos.z, G.pos.y) < -.6) { G.pos.x = ox; G.pos.z = oz; G.v = 0; } G.pos.x = Math.max(-2370, Math.min(2370, G.pos.x)); G.pos.z = Math.max(-2490, Math.min(2490, G.pos.z)); }
+    else { world.collide(G.pos, .38); for (const [c, q] of place.solid) { const dx = G.pos.x - c.x, dz = G.pos.z - c.z, l = Math.hypot(dx, dz); if (l < q && l > 0) { G.pos.x = c.x + dx / l * q; G.pos.z = c.z + dz / l * q; } } if (world.land(G.pos.x, G.pos.z) < -.6 && world.height(G.pos.x, G.pos.z, G.pos.y) < -.6) { G.pos.x = ox; G.pos.z = oz; G.v = 0; } G.pos.x = Math.max(X0 + 30, Math.min(X0 + W - 30, G.pos.x)); G.pos.z = Math.max(Z0 + 30, Math.min(Z0 + D - 30, G.pos.z)); }
   }
   const real = Math.hypot(G.pos.x - ox, G.pos.z - oz) / Math.max(dt, 1e-3); if (real < G.v * .5) G.v = Math.max(real, G.v * .8);
   const gy = G.in ? 0 : world.height(G.pos.x, G.pos.z, G.pos.y); if (keys.has('Space') && G.mode === 'play' && G.pos.y <= gy + .02 && !G.ride) G.vy = 4.3; G.vy -= 12 * dt; G.pos.y += G.vy * dt; if (G.pos.y <= gy || (G.vy <= 0 && G.pos.y - gy < .35)) { G.pos.y = gy; G.vy = 0; }

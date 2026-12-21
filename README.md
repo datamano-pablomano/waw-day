@@ -1,6 +1,6 @@
 # Waw-Day
 
-A story game in a 3D Warsaw, in the browser. Chapter 1 goes from Warszawa Centralna to a closed milk bar in Powiśle. Chapter 2 is a chase after a scattered recipe book in the Old Town. You can walk, ride the scooters parked around the city, take the metro, or order a car with the Bober app (key T).
+A story game in a 3D Warsaw, in the browser. Chapter 1 goes from Warszawa Centralna to a closed milk bar in Powiśle. Chapter 2 is a chase after a scattered recipe book in the Old Town. You can walk, ride the scooters parked around the city, take the metro (14 stations), or order a car with the Bober app (key T).
 
 ## Run it
 
@@ -30,6 +30,8 @@ Needs `pyarrow shapely numpy scipy pillow`. Overture keeps only recent releases,
     python tools/fetch_overture.py transportation segment
     for t in water land_use land infrastructure; do python tools/fetch_overture.py base $t; done
     python tools/build_city.py
+
+The map covers 7.7 by 5 km, from the west end of Kasprzaka to Praga. To change the area, edit the bounds in both `tools/build_city.py` and the first lines of `public/world.js`.
 
 ## Sources
 
