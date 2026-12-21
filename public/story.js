@@ -45,7 +45,7 @@ export const CREDITS = [
   [['Map and buildings', 'Mapa i budynki'], '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), with Microsoft and Esri Community Maps building data, through <a href="https://overturemaps.org/" target="_blank" rel="noopener">Overture Maps Foundation</a>'],
   [['Terrain', 'Teren'], '<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> (Mapzen, Tilezen). Produced using Copernicus data and information funded by the European Union, EU-DEM layers'],
   [['People', 'Postacie'], '<a href="https://github.com/microsoft/Microsoft-Rocketbox" target="_blank" rel="noopener">Microsoft Rocketbox</a> (<a href="./models/LICENSE-rocketbox.txt" target="_blank">MIT</a>)'],
-  [['Software', 'Oprogramowanie'], '<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> (<a href="./lib/LICENSE" target="_blank">MIT</a>)'],
+  [['Software', 'Oprogramowanie'], '<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> (<a href="./lib/LICENSE.txt" target="_blank">MIT</a>)'],
   [['Font', 'Krój pisma'], '<a href="https://fonts.google.com/specimen/Barlow" target="_blank" rel="noopener">Barlow</a> (SIL OFL 1.1)'],
   [['Inspired by', 'Inspiracja'], '<a href="https://ruhrside.com/" target="_blank" rel="noopener">Ruhrside</a> by Felix Rieseberg. This game is not connected to it and uses none of its code.'],
 ];
